@@ -36,7 +36,7 @@
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-html, body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.65; transition: background 0.4s ease, color 0.4s ease; overflow-x: hidden; }
+body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.65; transition: background 0.4s ease, color 0.4s ease; overflow-x: clip; }
 body::before, body::after { content: ""; position: fixed; width: 520px; height: 520px; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(80px); opacity: 0.42; }
 body::before { top: -140px; left: -140px; background: radial-gradient(circle, var(--accent-2), transparent 70%); }
 body::after { bottom: -160px; right: -140px; background: radial-gradient(circle, var(--accent), transparent 70%); }
@@ -57,8 +57,10 @@ body::after { bottom: -160px; right: -140px; background: radial-gradient(circle,
 .star:nth-child(3n + 1), .star:nth-child(3n + 2) { fill: #f2c94a; }
 @keyframes twinkle { 0%, 100% { opacity: 0.5; transform: scale(0.9) rotate(0deg); } 50% { opacity: 1; transform: scale(1.25) rotate(20deg); } }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.topbar-actions { display: flex; gap: 8px; align-items: center; }
 .theme-btn { width: 100%; font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--soft); color: var(--text); border-radius: 14px; padding: 9px 14px; font-size: 0.88rem; font-weight: 500; box-shadow: none; margin-top: 0; transition: background 0.2s ease, border-color 0.2s ease; text-align: center; }
-.theme-btn:hover { border-color: var(--accent); opacity: 1; }
+.theme-btn:hover, .menu-btn:hover { border-color: var(--accent); opacity: 1; }
+.menu-btn { display: none; font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--accent); color: #fff; border-radius: 12px; padding: 8px 13px; font-size: 0.85rem; font-weight: 500; box-shadow: none; margin-top: 0; white-space: nowrap; }
 .hero-band { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
 .hero { background: var(--tint); border: 1px solid var(--border); border-radius: 26px; padding: 34px 32px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; text-align: left; }
 .hero .symbols { display: flex; gap: 12px; justify-content: flex-start; margin-bottom: 14px; }
@@ -153,15 +155,17 @@ nav.toc::-webkit-scrollbar { display: none; }
 }
 @media (max-width: 1024px) {
   .app-shell { grid-template-columns: 1fr; padding: 12px 16px 52px; gap: 18px; }
-  .sidebar { position: sticky; top: 8px; z-index: 15; max-height: none; border-radius: 18px; padding: 10px 14px; gap: 8px; }
-  section { scroll-margin-top: 118px; }
+  .sidebar { position: sticky; top: 8px; z-index: 25; max-height: calc(100dvh - 16px); border-radius: 18px; padding: 10px 14px; gap: 10px; }
+  section { scroll-margin-top: 78px; }
   .rail-right { grid-column: auto; }
-  .topbar-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .topbar-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .brand-mini { padding: 0; border-bottom: none; }
-  .theme-btn { width: auto; }
-  nav.toc { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .nav-group { display: none; }
-  nav.toc a { flex-shrink: 0; font-size: 0.83rem; padding: 6px 12px; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; }
+  .theme-btn { width: auto; padding: 8px 12px; font-size: 0.84rem; white-space: nowrap; }
+  .menu-btn { display: inline-flex; align-items: center; gap: 6px; }
+  nav.toc { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .sidebar.open nav.toc { display: grid; }
+  .nav-group { grid-column: 1 / -1; padding: 6px 4px 2px; }
+  nav.toc a { font-size: 0.85rem; padding: 9px 12px; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; }
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3, .glossary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -169,21 +173,27 @@ nav.toc::-webkit-scrollbar { display: none; }
   .hero-band, .row-2, .row-asym, .grid-2, .rail-right { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .app-shell { padding: 12px 14px 44px; }
-  .brand-mini { padding: 0 0 8px; border-bottom: none; }
+  .app-shell { padding: 10px 12px 44px; }
+  .sidebar { padding: 10px 12px; overflow-y: auto; }
+  .brand-mini { padding: 0; gap: 8px; }
+  .brand-mini .ico-wrap { width: 32px; height: 32px; }
+  .brand-mini strong { font-size: 0.95rem; }
+  .brand-mini small { display: none; }
+  .topbar-actions { gap: 6px; }
+  .theme-btn, .menu-btn { font-size: 0.8rem; padding: 7px 10px; }
+  nav.toc { grid-template-columns: 1fr; }
   .hero { padding: 22px 18px; border-radius: 20px; }
-  .hero h1 { font-size: 1.9rem; }
+  .hero h1 { font-size: 1.85rem; }
   .hero .symbols { gap: 10px; margin-bottom: 10px; }
   .rotator { font-size: 0.98rem; min-height: 3.2em; }
-  h2 { font-size: 1.28rem; gap: 9px; }
-  .card { padding: 17px; border-radius: 18px; }
+  h2 { font-size: 1.26rem; gap: 9px; }
+  .card { padding: 16px; border-radius: 18px; }
   .fact { padding: 22px 18px; border-radius: 18px; }
   .fact blockquote { font-size: 1rem; }
   details { padding: 14px 16px; border-radius: 16px; }
   .moods { gap: 8px; }
-  .moods button { padding: 8px 13px; font-size: 0.86rem; }
+  .moods button { padding: 8px 12px; font-size: 0.86rem; }
   .mood-out { padding: 16px; }
-  .theme-btn { font-size: 0.82rem; padding: 7px 12px; white-space: nowrap; }
   .grid, .grid-4, .grid-3, .glossary { grid-template-columns: 1fr; }
   button { padding: 10px 20px; }
   .circle { width: 100px; height: 100px; }
@@ -191,7 +201,7 @@ nav.toc::-webkit-scrollbar { display: none; }
 .progress-track { width: 100%; height: 8px; border-radius: 999px; background: var(--soft); border: 1px solid var(--border); overflow: hidden; margin-bottom: 14px; }
 .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.35s ease; border-radius: 999px; }
 .habit-add { display: flex; gap: 8px; margin-top: 12px; }
-.habit-add input { flex: 1; font: inherit; font-size: 0.88rem; padding: 9px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.habit-add input { flex: 1; min-width: 0; font: inherit; font-size: 0.88rem; padding: 9px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
 .habit-add button { margin: 0; padding: 9px 16px; font-size: 0.86rem; box-shadow: none; }
 .habit-del { margin-left: auto; background: transparent; color: inherit; opacity: 0.65; border: none; padding: 2px 6px; font-size: 0.85rem; box-shadow: none; margin-top: 0; }
 .habit-del:hover { opacity: 1; }
@@ -263,10 +273,13 @@ nav.toc::-webkit-scrollbar { display: none; }
           <small>Zihin &amp; Farkındalık</small>
         </div>
       </div>
-      <button class="theme-btn" id="themeBtn" aria-label="Karanlık modu aç/kapat">🌙 Karanlık mod</button>
+      <div class="topbar-actions">
+        <button class="theme-btn" id="themeBtn" aria-label="Karanlık modu aç/kapat">🌙 Karanlık mod</button>
+        <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="tocNav">☰ Bölümler</button>
+      </div>
     </div>
 
-    <nav class="toc" aria-label="Bölümler">
+    <nav class="toc" id="tocNav" aria-label="Bölümler">
       <div class="nav-group">Şu An &amp; Günlük</div>
       <a href="#gunun-kavrami">Günün kavramı</a>
       <a href="#ruh-hali">Ruh hali</a>
@@ -508,7 +521,7 @@ function applyTheme(theme) {
   themeBtn.textContent = theme === "dark" ? "☀️ Açık mod" : "🌙 Karanlık mod";
 }
 const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } })();
-const initialTheme = savedTheme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+const initialTheme = savedTheme || "light";
 applyTheme(initialTheme);
 themeBtn.addEventListener("click", () => {
   const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -1257,8 +1270,26 @@ backTopBtn.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-/* ---------- Kenar çubuğu aktif bölüm takibi ---------- */
+/* ---------- Mobil açılır menü & aktif bölüm takibi ---------- */
+const sidebarEl = document.querySelector(".sidebar");
+const menuBtn = document.getElementById("menuBtn");
 const tocLinks = [...document.querySelectorAll('nav.toc a[href^="#"]')];
+if (menuBtn && sidebarEl) {
+  menuBtn.addEventListener("click", () => {
+    const open = sidebarEl.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "✕ Kapat" : "☰ Bölümler";
+  });
+  tocLinks.forEach(a => {
+    a.addEventListener("click", () => {
+      if (sidebarEl.classList.contains("open")) {
+        sidebarEl.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰ Bölümler";
+      }
+    });
+  });
+}
 const observedSections = tocLinks
   .map(a => document.querySelector(a.getAttribute('href')))
   .filter(Boolean);
@@ -1267,15 +1298,7 @@ if ('IntersectionObserver' in window && observedSections.length) {
     const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
     if (!visible.length) return;
     const id = '#' + visible[0].target.id;
-    let activeEl = null;
-    tocLinks.forEach(a => {
-      const isMatch = a.getAttribute('href') === id;
-      a.classList.toggle('active', isMatch);
-      if (isMatch) activeEl = a;
-    });
-    if (activeEl && window.innerWidth <= 1024) {
-      activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-    }
+    tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
   }, { rootMargin: '-15% 0px -65% 0px', threshold: 0.01 });
   observedSections.forEach(sec => obs.observe(sec));
 }
