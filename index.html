@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duygu Pusulası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  box-sizing: border-box;
+  --bg: #edf4f2;
+  --surface: rgba(255, 255, 255, 0.92);
+  --soft: #e1efec;
+  --text: #1f3538;
+  --muted: #587276;
+  --accent: #2f7d77;
+  --accent-2: #e39aa8;
+  --gold: #d9a441;
+  --border: rgba(47, 125, 119, 0.16);
+  --shadow: 0 12px 32px -10px rgba(25, 58, 55, 0.09), 0 2px 6px rgba(25, 58, 55, 0.04);
+  --tint: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(243, 249, 247, 0.9) 100%);
+  --hero-bg: linear-gradient(135deg, rgba(255, 250, 236, 0.95) 0%, rgba(253, 242, 245, 0.92) 55%, rgba(232, 246, 243, 0.95) 100%);
+  --on-accent: #ffffff;
+  --btn-shadow: rgba(47, 125, 119, 0.22);
+  --serif: "Lora", Georgia, "Times New Roman", serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #1d3432;
+  --surface: rgba(38, 62, 59, 0.92);
+  --soft: #2e4d49;
+  --text: #f2f9f7;
+  --muted: #bcd5d0;
+  --accent: #8ee0d6;
+  --accent-2: #f3cd8a;
+  --gold: #f3cd8a;
+  --border: rgba(168, 235, 224, 0.2);
+  --shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.35);
+  --tint: linear-gradient(145deg, rgba(44, 70, 66, 0.94) 0%, rgba(36, 60, 57, 0.92) 100%);
+  --hero-bg: linear-gradient(135deg, rgba(48, 76, 72, 0.97) 0%, rgba(41, 66, 70, 0.95) 100%);
+  --on-accent: #10302c;
+  --btn-shadow: rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; transition: background 0.4s ease, color 0.4s ease; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body::before, body::after { content: ""; position: fixed; width: 520px; height: 520px; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(80px); opacity: 0.42; }
+body::before { top: -140px; left: -140px; background: radial-gradient(circle, var(--accent-2), transparent 70%); }
+body::after { bottom: -160px; right: -140px; background: radial-gradient(circle, var(--accent), transparent 70%); }
+.app-shell { max-width: 1560px; margin: 0 auto; padding: 24px 24px 56px; position: relative; z-index: 1; display: grid; grid-template-columns: 236px minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.sidebar { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 24px; padding: 18px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; scrollbar-width: thin; }
+.rail-right { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.brand-mini { display: flex; align-items: center; gap: 10px; padding: 4px 6px 10px; border-bottom: 1px solid var(--border); }
+.brand-mini .ico-wrap { width: 36px; height: 36px; border-radius: 12px; background: var(--soft); display: grid; place-items: center; flex-shrink: 0; }
+.brand-mini .ico { width: 20px; height: 20px; }
+.brand-mini strong { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; display: block; line-height: 1.2; }
+.brand-mini small { color: var(--muted); font-size: 0.76rem; }
+.main-col { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.row-asym { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.stack { display: flex; flex-direction: column; gap: 24px; }
+.sparkles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.star { position: absolute; fill: var(--accent-2); opacity: 0.95; animation: twinkle 4s ease-in-out infinite; }
+.star:nth-child(3n + 1), .star:nth-child(3n + 2) { fill: #f2c94a; }
+@keyframes twinkle { 0%, 100% { opacity: 0.5; transform: scale(0.9) rotate(0deg); } 50% { opacity: 1; transform: scale(1.25) rotate(20deg); } }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.topbar-actions { display: flex; gap: 8px; align-items: center; }
+.theme-btn { width: 100%; font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--soft); color: var(--text); border-radius: 14px; padding: 9px 14px; font-size: 0.88rem; font-weight: 500; box-shadow: none; margin-top: 0; transition: background 0.2s ease, border-color 0.2s ease; text-align: center; }
+.theme-btn:hover, .menu-btn:hover { border-color: var(--accent); opacity: 1; }
+.menu-btn { display: none; font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--accent); color: var(--on-accent); border-radius: 12px; padding: 8px 13px; font-size: 0.85rem; font-weight: 500; box-shadow: none; margin-top: 0; white-space: nowrap; }
+.hero-band { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.hero { position: relative; overflow: hidden; background: var(--hero-bg); border: 1px solid var(--border); border-radius: 28px; padding: 36px 34px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; text-align: left; }
+.hero::after { content: ""; position: absolute; right: -56px; top: -56px; width: 230px; height: 230px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--accent) 32%, transparent); background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 68%); pointer-events: none; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.hero-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); }
+.hero .symbols { display: flex; gap: 10px; justify-content: flex-start; margin-bottom: 0; }
+.ico { width: 26px; height: 26px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ico.gold { stroke: var(--gold); }
+.hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 3.8vw, 3.05rem); line-height: 1.12; letter-spacing: -0.02em; background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rotator { margin: 14px 0 0; max-width: 560px; min-height: 3.1em; font-family: var(--serif); font-style: italic; font-size: 1.08rem; color: var(--muted); transition: opacity 0.6s ease; }
+.rotator.fade { opacity: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.hero-link { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; padding: 8px 16px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; background: var(--accent); color: var(--on-accent); transition: transform 0.2s ease, opacity 0.2s ease; }
+.hero-link.secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+.hero-link:hover { transform: translateY(-1px); opacity: 0.92; }
+.daily-hero-card { position: relative; background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 7%, var(--surface)), var(--surface)); border: 1px solid var(--border); border-radius: 26px; padding: 26px 26px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 7px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.daily-hero-card blockquote { font-family: var(--serif); font-style: italic; font-size: 1.03rem; color: var(--text); line-height: 1.6; }
+section { scroll-margin-top: 24px; }
+h2 { font-family: var(--serif); font-weight: 600; font-size: 1.44rem; margin: 0 0 10px; display: flex; align-items: center; gap: 11px; scroll-margin-top: 24px; letter-spacing: -0.01em; }
+h2 .ico-badge { width: 36px; height: 36px; border-radius: 12px; background: var(--soft); border: 1px solid var(--border); display: grid; place-items: center; flex-shrink: 0; }
+h2 .ico { width: 19px; height: 19px; }
+h3 { font-family: var(--serif); font-weight: 600; }
+.sub { color: var(--muted); margin: 0 0 16px; font-size: 0.95rem; }
+nav.toc { display: flex; flex-direction: column; gap: 4px; }
+.nav-group { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 10px 10px 4px; }
+nav.toc a { color: var(--text); text-decoration: none; font-size: 0.88rem; padding: 7px 12px; border-radius: 11px; border: 1px solid transparent; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; display: block; }
+nav.toc a:hover { background: var(--soft); border-color: var(--border); }
+nav.toc a.active { background: var(--accent); color: var(--on-accent); font-weight: 500; }
+.card { background: var(--tint); border: 1px solid var(--border); border-radius: 22px; padding: 22px 24px; box-shadow: var(--shadow); transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.card h3 { font-size: 1.08rem; margin-bottom: 6px; color: var(--accent); }
+.card p { color: var(--muted); font-size: 0.95rem; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.grid-4 { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-3 { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-2 { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid .card:hover, .grid-4 .card:hover, .grid-3 .card:hover, .grid-2 .card:hover, .glossary .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 42%, transparent); }
+.fact { position: relative; background: var(--tint); border: 1px solid var(--border); border-radius: 22px; padding: 28px 26px; text-align: center; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.fact::before { content: "“"; position: absolute; top: 8px; left: 18px; font-family: var(--serif); font-size: 3.4rem; line-height: 1; color: color-mix(in srgb, var(--accent) 18%, transparent); pointer-events: none; }
+.fact blockquote { font-family: var(--serif); font-style: italic; font-size: 1.08rem; min-height: 3.2em; }
+button { font: inherit; cursor: pointer; border: none; border-radius: 999px; padding: 10px 24px; background: var(--accent); color: var(--on-accent); margin-top: 14px; letter-spacing: 0.02em; box-shadow: 0 8px 18px var(--btn-shadow); transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease; }
+button:hover { opacity: 0.94; transform: translateY(-1px); }
+button:active { transform: translateY(1px); }
+.moods { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start; margin-bottom: 6px; }
+.moods button { margin: 0; padding: 9px 16px; font-size: 0.9rem; background: var(--soft); color: var(--text); border: 1px solid var(--border); box-shadow: none; transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease; }
+.moods button:hover { transform: translateY(-2px); border-color: var(--accent); }
+.moods button.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: 0 6px 14px var(--btn-shadow); }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { animation: riseIn 0.6s ease both; }
+  @keyframes riseIn { from { opacity: 0.001; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}
+.mood-out { margin-top: 20px; padding: 20px 22px; border-radius: 18px; background: var(--mood-bg, transparent); color: var(--muted); transition: background 0.5s ease; }
+.mood-out.has-mood { color: #2f3b36; }
+.mood-out.has-mood *:not(h3) { color: #2f3b36 !important; }
+.mood-out.has-mood .quote small { color: #55635d !important; }
+.mood-out.has-mood h3 { color: var(--mood-ink, #2f3b36) !important; }
+.mood-out h3 { font-size: 1.25rem; margin-bottom: 8px; color: var(--mood-ink, var(--accent)); transition: color 0.5s ease; }
+.mood-out ul { padding-left: 20px; color: #3d4a44; margin-top: 8px; }
+.mood-out li { margin-bottom: 6px; }
+.quote { font-family: var(--serif); font-style: italic; font-size: 1.02rem; border-left: 2px solid var(--accent-2); padding: 10px 16px; margin-top: 14px; color: var(--text); }
+.quote small { display: block; font-style: normal; font-family: var(--sans); color: var(--muted); margin-top: 4px; font-size: 0.85rem; }
+/* ---------- Nefes egzersizi ---------- */
+.breath { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 26px 24px; }
+.breath-modes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.breath-modes button { margin: 0; padding: 6px 13px; font-size: 0.82rem; background: var(--soft); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
+.breath-modes button.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.circle-wrap { position: relative; width: 148px; height: 148px; display: grid; place-items: center; margin: 4px 0; }
+.circle-wrap::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--accent) 35%, transparent); pointer-events: none; }
+.circle { width: 112px; height: 112px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--accent-2), var(--accent)); box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 10%, transparent); transition: transform 4s ease-in-out, opacity 0.4s ease; transform: scale(0.62); opacity: 0.92; display: grid; place-items: center; color: var(--on-accent); font-weight: 600; font-size: 1.25rem; text-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+.circle.in { transform: scale(1.18); }
+.circle.hold { transform: scale(1.18); opacity: 1; }
+.breath-label { color: var(--muted); min-height: 1.6em; text-align: center; font-weight: 500; }
+.breath-count { font-size: 0.84rem; color: var(--muted); }
+.quiz .q { font-weight: 600; margin-bottom: 12px; }
+.quiz .opts { display: flex; flex-direction: column; gap: 10px; }
+.quiz .opts button { margin: 0; background: var(--soft); color: var(--text); border: 1px solid var(--border); text-align: left; box-shadow: none; }
+.quiz .opts button.correct { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.quiz .opts button.wrong { background: #d9756b; color: #fff; border-color: #d9756b; }
+.result { margin-top: 12px; color: var(--muted); min-height: 1.5em; }
+.test-meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+.test-result h3 { color: var(--accent); margin-bottom: 6px; }
+.tests { display: grid; gap: 16px; }
+.exp { display: flex; flex-direction: column; gap: 10px; }
+.disorders { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+details { background: var(--tint); border: 1px solid var(--border); border-radius: 18px; padding: 16px 20px; box-shadow: var(--shadow); transition: border-color 0.2s ease; }
+details:hover { border-color: var(--accent); }
+summary { cursor: pointer; font-weight: 600; font-size: 1rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.2rem; font-weight: 500; color: var(--accent); transition: transform 0.2s ease; flex-shrink: 0; }
+details[open] summary::after { content: "−"; }
+details[open] summary { margin-bottom: 10px; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, .flash:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.exp-body p { color: var(--muted); margin-top: 8px; font-size: 0.94rem; }
+.exp-body strong { color: var(--text); }
+input[type="search"] { font: inherit; width: 100%; padding: 13px 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.glossary { display: grid; gap: 14px; margin-top: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.glossary h3 { color: var(--accent); }
+.empty { color: var(--muted); text-align: center; grid-column: 1 / -1; }
+.support-card { border-color: var(--accent-2); background: linear-gradient(135deg, color-mix(in srgb, var(--accent-2) 18%, var(--surface)), var(--surface)); }
+.support-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 0.9rem; }
+footer { grid-column: 1 / -1; margin-top: 8px; padding-top: 22px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.88rem; }
+nav.toc::-webkit-scrollbar { display: none; }
+@media (max-width: 1279px) {
+  .app-shell { grid-template-columns: 228px minmax(0, 1fr); gap: 22px; }
+  .rail-right { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+}
+@media (max-width: 1024px) {
+  .app-shell { grid-template-columns: 1fr; padding: 12px 16px 52px; gap: 18px; }
+  .sidebar { position: sticky; top: 8px; z-index: 25; max-height: calc(100dvh - 16px); border-radius: 18px; padding: 10px 14px; gap: 10px; }
+  section { scroll-margin-top: 78px; }
+  .rail-right { grid-column: auto; }
+  .topbar-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .brand-mini { padding: 0; border-bottom: none; }
+  .menu-collapse { display: none; }
+  .theme-btn { width: auto; padding: 8px 12px; font-size: 0.84rem; white-space: nowrap; }
+  .menu-btn { display: inline-flex; align-items: center; gap: 6px; }
+  nav.toc { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .sidebar.open nav.toc { display: grid; }
+  .nav-group { grid-column: 1 / -1; padding: 6px 4px 2px; }
+  nav.toc a { font-size: 0.85rem; padding: 9px 12px; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3, .glossary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .hero-band, .row-2, .row-asym, .grid-2, .disorders, .rail-right { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .app-shell { padding: 10px 12px 44px; }
+  .sidebar { padding: 10px 12px; overflow-y: auto; }
+  .brand-mini { padding: 0; gap: 8px; }
+  .brand-mini .ico-wrap { width: 32px; height: 32px; }
+  .brand-mini strong { font-size: 0.95rem; }
+  .brand-mini small { display: none; }
+  .topbar-actions { gap: 6px; }
+  .theme-btn, .menu-btn { font-size: 0.8rem; padding: 7px 10px; }
+  nav.toc { grid-template-columns: 1fr; }
+  .nav-panel { grid-column: 1 / -1; }
+  .nav-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .hero { padding: 22px 18px; border-radius: 20px; }
+  .hero h1 { font-size: 1.85rem; }
+  .hero .symbols { gap: 10px; margin-bottom: 10px; }
+  .rotator { font-size: 0.98rem; min-height: 3.2em; }
+  h2 { font-size: 1.26rem; gap: 9px; }
+  .card { padding: 16px; border-radius: 18px; }
+  .fact { padding: 22px 18px; border-radius: 18px; }
+  .fact blockquote { font-size: 1rem; }
+  details { padding: 14px 16px; border-radius: 16px; }
+  .moods { gap: 8px; }
+  .moods button { padding: 8px 12px; font-size: 0.86rem; }
+  .mood-out { padding: 16px; }
+  .grid, .grid-4, .grid-3, .glossary { grid-template-columns: 1fr; }
+  .title-ico { width: 0.8em; height: 0.8em; }
+  button { padding: 10px 20px; }
+  .circle { width: 100px; height: 100px; }
+}
+.progress-track { width: 100%; height: 8px; border-radius: 999px; background: var(--soft); border: 1px solid var(--border); overflow: hidden; margin-bottom: 14px; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.35s ease; border-radius: 999px; }
+.habit-add { display: flex; gap: 8px; margin-top: 12px; }
+.habit-add input { flex: 1; min-width: 0; font: inherit; font-size: 0.88rem; padding: 9px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.habit-add button { margin: 0; padding: 9px 16px; font-size: 0.86rem; box-shadow: none; }
+.habit-del { margin-left: auto; background: transparent; color: inherit; opacity: 0.65; border: none; padding: 2px 6px; font-size: 0.85rem; box-shadow: none; margin-top: 0; }
+.habit-del:hover { opacity: 1; }
+.diary-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
+.btn-ghost { margin: 0; padding: 7px 14px; font-size: 0.82rem; background: var(--soft); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
+.btn-ghost:hover { border-color: var(--accent); opacity: 1; }
+.week-moods { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.mood-pill { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--border); color: var(--text); }
+.back-top { position: fixed; right: 20px; bottom: 20px; z-index: 20; width: 42px; height: 42px; padding: 0; margin: 0; border-radius: 50%; display: grid; place-items: center; font-size: 1.1rem; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
+.back-top.show { opacity: 1; pointer-events: auto; }
+.glossary-meta { margin-top: 10px; font-size: 0.86rem; color: var(--muted); }
+.flash { perspective: 800px; cursor: pointer; min-height: 150px; }
+.flash-in { position: relative; width: 100%; height: 100%; min-height: 150px; transition: transform 0.6s ease; transform-style: preserve-3d; }
+.flash.open .flash-in { transform: rotateY(180deg); }
+.flash-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--border); box-shadow: var(--shadow); }
+.flash-front { background: var(--tint); }
+.flash-front strong { font-family: var(--serif); font-weight: 600; font-size: 1.12rem; color: var(--accent); }
+.flash-front span { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+.group-head { display: flex; align-items: center; gap: 14px; margin: 6px 0 -8px; }
+.group-head::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.group-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); white-space: nowrap; }
+/* ---------- Hareketli simgeler ---------- */
+.floaters { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.floater { position: absolute; top: 0; left: 0; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; will-change: transform; }
+.floater.gold { stroke: var(--gold); }
+.floater.solid { fill: var(--accent-2); stroke: none; }
+
+.hero .symbols .ico { width: 18px; height: 18px; animation: bob 4.5s ease-in-out infinite; }
+.hero .symbols .ico:nth-child(2) { animation-delay: -2.2s; }
+.title-ico { animation: sway 6s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes sway { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .floater, .hero .symbols .ico, .title-ico, .star { animation: none !important; }
+}
+/* ---------- Açılır-kapanır sağ panel ---------- */
+.panel { padding: 0; background: none; border: none; box-shadow: none; }
+.panel:hover { border-color: transparent; }
+.panel summary { margin-bottom: 0; padding: 2px 0 6px; }
+.panel summary h2 { margin: 0; }
+.panel[open] summary { margin-bottom: 12px; }
+.panel summary::-webkit-details-marker { display: none; }
+.panel summary { border-radius: 14px; padding: 6px 4px 8px; transition: color 0.2s ease; }
+.panel summary:hover h2 { color: var(--accent); }
+.panel summary::after { width: 28px; height: 28px; border-radius: 50%; background: var(--soft); border: 1px solid var(--border); display: grid; place-items: center; font-size: 1rem; line-height: 1; }
+.panel[open] summary { border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+.panel-body { display: flex; flex-direction: column; gap: 14px; }
+.panel-body > .card, .panel-body > .fact, .panel-body > .daily-hero-card { margin: 0; }
+/* ---------- Açılır-kapanır kenar menüsü ---------- */
+.nav-panel { padding: 0; background: none; border: none; box-shadow: none; }
+.nav-panel:hover { border-color: transparent; }
+.nav-panel summary.nav-group { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; font-size: 0.72rem; border-radius: 10px; margin: 6px 0 0; }
+.nav-panel summary.nav-group:hover { color: var(--accent); }
+.nav-panel summary::after { content: "+"; font-size: 0.9rem; width: 20px; height: 20px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; line-height: 1; color: var(--accent); }
+.nav-panel[open] summary::after { content: "−"; }
+.nav-links { display: flex; flex-direction: column; gap: 4px; padding-top: 4px; }
+/* Köşedeki kaydırma oklarını gizle */
+.sidebar { scrollbar-width: none; }
+.sidebar::-webkit-scrollbar { display: none; }
+/* ---------- Genel menü aç/kapat ---------- */
+.menu-collapse { width: 100%; margin: 0; padding: 8px 14px; font-size: 0.85rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; background: var(--soft); color: var(--text); border: 1px solid var(--border); border-radius: 14px; box-shadow: none; }
+.menu-collapse:hover { border-color: var(--accent); opacity: 1; }
+.menu-collapse span { color: var(--accent); font-size: 1rem; line-height: 1; }
+.sidebar.menu-collapsed nav.toc { display: none; }
+.title-row { display: flex; align-items: center; gap: 0.3em; }
+.title-ico { width: 0.7em; height: 0.7em; flex-shrink: 0; }
+.placeholder { text-align: center; color: var(--muted); }
+.diary-text { width: 100%; margin-top: 16px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; resize: vertical; }
+.row-end { display: flex; gap: 8px; flex-wrap: wrap; }
+.row-end-r { display: flex; gap: 10px; align-items: center; }
+.row-end-r .test-meta { margin: 0; }
+.row-end-r button { margin: 0; }
+.list-stack { margin-top: 18px; display: grid; gap: 12px; }
+.mini-nav { display: none; margin-top: 12px; }
+.mini-nav button { margin-top: 0; }
+.concept-quote { margin-top: 12px; }
+.sub-tight { margin: 0; font-size: 0.84rem; }
+.eyebrow-ico { width: 16px; height: 16px; }
+.breath-btn { margin-top: 4px; }
+.support-note { margin-top: 10px; }
+.habit-info { margin-top: 12px; margin-bottom: 0; }
+.flash-back { background: var(--surface); transform: rotateY(180deg); color: var(--text); font-size: 0.94rem; }
+.diary-entry { background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+.diary-entry small { color: var(--muted); display: block; margin-bottom: 4px; }
+.diary-entry p { white-space: pre-wrap; }
+.diary-entry button { margin: 6px 0 0; padding: 4px 12px; font-size: 0.8rem; background: transparent; color: var(--muted); border: 1px solid var(--border); box-shadow: none; }
+.habits { display: grid; gap: 10px; }
+.habit { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; background: var(--soft); border: 1px solid var(--border); cursor: pointer; user-select: none; transition: background 0.25s ease; }
+.habit.done { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.habit .box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--accent); display: grid; place-items: center; flex-shrink: 0; font-size: 14px; }
+.habit.done .box { background: var(--on-accent); color: var(--accent); border-color: var(--on-accent); }
+.week-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: end; height: 150px; }
+.week-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+.week-bar { width: 100%; max-width: 42px; border-radius: 12px 12px 6px 6px; background: linear-gradient(180deg, var(--accent-2), var(--accent)); min-height: 6px; transition: height 0.5s ease; }
+.week-col small { font-size: 0.75rem; color: var(--muted); text-align: center; }
+.week-legend { margin-top: 14px; color: var(--muted); font-size: 0.9rem; }
+/* ---------- Karanlık mod: ruh hali kutusu ve uyum ---------- */
+:root[data-theme="dark"] .mood-out.has-mood { background: color-mix(in srgb, var(--mood-bg, var(--soft)) 20%, var(--surface)) !important; border: 1px solid var(--border); }
+:root[data-theme="dark"] .mood-out.has-mood *:not(h3) { color: var(--text) !important; }
+:root[data-theme="dark"] .mood-out.has-mood .quote { border-left-color: var(--accent-2); }
+:root[data-theme="dark"] .mood-out.has-mood .quote small { color: var(--muted) !important; }
+:root[data-theme="dark"] .mood-out.has-mood h3 { color: var(--accent) !important; }
+:root[data-theme="dark"] .mood-out ul { color: var(--text); }
+:root[data-theme="dark"] .quote { color: var(--text); }
+:root[data-theme="dark"] .mood-pill { background: var(--soft); }
+:root[data-theme="dark"] .diary-entry { background: var(--soft); }
+:root[data-theme="dark"] .habit .box { border-color: var(--accent); }
+:root[data-theme="dark"] .habit.done .box { background: var(--on-accent); color: var(--accent); }
+:root[data-theme="dark"] .card h3,
+:root[data-theme="dark"] .glossary h3 { color: var(--accent); }
+:root[data-theme="dark"] input[type="search"],
+:root[data-theme="dark"] .habit-add input,
+:root[data-theme="dark"] .diary-text { background: var(--surface); }
+:root[data-theme="dark"] .support-card { background: linear-gradient(135deg, color-mix(in srgb, var(--accent-2) 14%, var(--surface)), var(--surface)); border-color: color-mix(in srgb, var(--accent-2) 60%, transparent); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="eye" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="5.5"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+  <symbol id="lotus" viewBox="0 0 24 24"><path d="M12 4c2 3 2 8 0 12-2-4-2-9 0-12z"/><path d="M12 16c-4-1-7-4-7-9 3 1 6 3 7 6 1-3 4-5 7-6 0 5-3 8-7 9z"/><path d="M5 20h14"/></symbol>
+  <symbol id="brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3"/><path d="M12 4v16"/></symbol>
+  <symbol id="spiral" viewBox="0 0 24 24"><path d="M12 12a2 2 0 1 1 2 2 4 4 0 0 1-4-4 6 6 0 0 1 6-6 8 8 0 0 1 8 8"/></symbol>
+  <symbol id="yinyang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18 4.5 4.5 0 0 1 0-9 4.5 4.5 0 0 0 0-9"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="12" cy="16.5" r="1.2"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z"/></symbol>
+  <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7 L14 12 L12 17 L10 12 Z"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></symbol>
+</svg>
+
+<div class="floaters" id="floaters" aria-hidden="true"></div>
+
+<div class="sparkles" aria-hidden="true">
+  <svg class="star" style="top:6%;left:4%;width:14px;height:14px;"><use href="#star"/></svg>
+  <svg class="star" style="top:14%;left:88%;width:10px;height:10px;animation-delay:1.2s;"><use href="#star"/></svg>
+  <svg class="star" style="top:24%;left:12%;width:8px;height:8px;animation-delay:2.4s;"><use href="#star"/></svg>
+  <svg class="star" style="top:33%;left:93%;width:16px;height:16px;animation-delay:.6s;"><use href="#star"/></svg>
+  <svg class="star" style="top:45%;left:3%;width:10px;height:10px;animation-delay:1.8s;"><use href="#star"/></svg>
+  <svg class="star" style="top:55%;left:91%;width:9px;height:9px;animation-delay:3s;"><use href="#star"/></svg>
+  <svg class="star" style="top:66%;left:7%;width:13px;height:13px;animation-delay:.9s;"><use href="#star"/></svg>
+  <svg class="star" style="top:74%;left:86%;width:11px;height:11px;animation-delay:2s;"><use href="#star"/></svg>
+  <svg class="star" style="top:84%;left:15%;width:8px;height:8px;animation-delay:3.4s;"><use href="#star"/></svg>
+  <svg class="star" style="top:92%;left:90%;width:14px;height:14px;animation-delay:1.5s;"><use href="#star"/></svg>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="topbar-row">
+      <div class="brand-mini">
+        <span class="ico-wrap"><svg class="ico" aria-hidden="true"><use href="#compass"/></svg></span>
+        <div>
+          <strong>Duygu Pusulası</strong>
+          <small>Zihin &amp; Farkındalık</small>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="theme-btn" id="themeBtn" aria-label="Karanlık modu aç/kapat">🌙 Karanlık mod</button>
+        <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="tocNav">☰ Bölümler</button>
+      </div>
+    </div>
+
+    <button type="button" class="menu-collapse" id="menuCollapse" aria-expanded="true" aria-controls="tocNav">Menü <span aria-hidden="true">−</span></button>
+    <nav class="toc" id="tocNav" aria-label="Bölümler">
+      <details class="nav-panel" open>
+        <summary class="nav-group">Şu An &amp; Günlük</summary>
+        <div class="nav-links">
+          <a href="#gunun-kavrami">Günün kavramı</a>
+          <a href="#ruh-hali">Ruh hali</a>
+          <a href="#nefes">Nefes egzersizi</a>
+          <a href="#gunluk">Duygu günlüğü</a>
+          <a href="#aliskanlik">Mini alışkanlık</a>
+          <a href="#haftalik">Haftalık özet</a>
+        </div>
+      </details>
+      <details class="nav-panel" open>
+        <summary class="nav-group">Keşfet &amp; Test Et</summary>
+        <div class="nav-links">
+          <a href="#kisisel">Sana özel</a>
+          <a href="#testler">Psikoloji testleri</a>
+          <a href="#kartlar">Bilgi kartları</a>
+        </div>
+      </details>
+      <details class="nav-panel" open>
+        <summary class="nav-group">Psikoloji Rehberi</summary>
+        <div class="nav-links">
+          <a href="#tarih">Psikoloji tarihi</a>
+          <a href="#dallar">Psikolojinin dalları</a>
+          <a href="#kisilik">Büyük Beş</a>
+          <a href="#deneyler">Deneyler</a>
+          <a href="#rahatsizliklar">Rahatsızlıklar</a>
+          <a href="#sozluk">Terimler sözlüğü</a>
+        </div>
+      </details>
+      <details class="nav-panel" open>
+        <summary class="nav-group">Destek</summary>
+        <div class="nav-links">
+          <a href="#destek">Yardım almak</a>
+        </div>
+      </details>
+</nav>
+  </aside>
+
+  <main class="main-col">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="hero-pill">Psikoloji · Farkındalık · İç Huzur</span>
+        <div class="symbols">
+          <svg class="ico" aria-hidden="true"><use href="#lotus"/></svg>
+          <svg class="ico" aria-hidden="true"><use href="#brain"/></svg>
+        </div>
+      </div>
+      <h1 class="title-row"><svg class="ico title-ico" aria-hidden="true"><use href="#compass"/></svg><span>Duygu Pusulası</span></h1>
+      <p class="rotator" id="rotator"></p>
+      <div class="hero-actions">
+        <a class="hero-link" href="#ruh-hali">Ruh halini seç</a>
+        <a class="hero-link secondary" href="#nefes">Nefes egzersizi</a>
+        <a class="hero-link secondary" href="#gunluk">Günlüğe yaz</a>
+      </div>
+    </header>
+
+    <div class="group-head"><span class="group-label">Şu An &amp; Günlük</span></div>
+    <section id="ruh-hali">
+        <details class="panel" open>
+          <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#heart"/></svg></span> Bugün nasılsın?</h2></summary>
+          <div class="panel-body">
+      <p class="sub">Bir ruh hali seç, sana uygun öneriler gelsin.</p>
+      <div class="card">
+        <div class="moods" id="moods"></div>
+        <div class="mood-out" id="moodOut"><p class="placeholder">Yukarıdan bir ruh hali seç.</p></div>
+      </div>
+          </div>
+        </details>
+    </section>
+
+    <div class="row-asym">
+      <section id="gunluk">
+        <details class="panel" open>
+          <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#heart"/></svg></span> Duygu günlüğü</h2></summary>
+          <div class="panel-body">
+        <p class="sub">Notların yalnızca bu tarayıcıda durur; sunucuya gönderilmez.</p>
+        <div class="card">
+          <div class="moods" id="diaryMoods"></div>
+          <textarea id="diaryText" class="diary-text" rows="4" placeholder="Bugün neler oldu, ne hissettin?"></textarea>
+          <div class="diary-actions">
+            <div class="row-end">
+              <button type="button" class="btn-ghost" id="diaryExport">Dışa aktar</button>
+              <button type="button" class="btn-ghost" id="diaryClear">Tümünü sil</button>
+            </div>
+            <div class="row-end-r">
+              <span id="diarySaved" class="test-meta"></span>
+              <button id="diarySave">Kaydet</button>
+            </div>
+          </div>
+          <div id="diaryList" class="list-stack"></div>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="haftalik">
+        <details class="panel" open>
+          <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#eye"/></svg></span> Son 7 günün ruh hali</h2></summary>
+          <div class="panel-body">
+        <p class="sub">Duygu günlüğüne yazdığın notlara göre haftalık görünüm.</p>
+        <div class="card" id="weekBox"></div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <div class="group-head"><span class="group-label">Keşfet &amp; Test Et</span></div>
+    <div class="row-2">
+      <section id="kisisel">
+        <details class="panel" open>
+          <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#heart"/></svg></span> Sana özel tavsiyeler</h2></summary>
+          <div class="panel-body">
+        <p class="sub">Üç kısa soruya cevap ver, günlük hayatın için küçük öneriler al. Tanı değildir.</p>
+        <div class="card" id="advBox"></div>
+          </div>
+        </details>
+      </section>
+
+      <section id="testler">
+        <details class="panel" open>
+          <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#brain"/></svg></span> Kısa psikoloji testleri</h2></summary>
+          <div class="panel-body">
+        <p class="sub">Eğlence ve kendini merak etmek için. Sonuçlar tanı değildir.</p>
+        <div class="tests" id="tests"></div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <section id="kartlar">
+        <details class="panel" open>
+          <summary><h2><span class="ico-badge"><svg class="ico gold" aria-hidden="true"><use href="#eye"/></svg></span> Bilgi kartları</h2></summary>
+          <div class="panel-body">
+      <p class="sub">Karta tıklayarak kısa açıklamayı gör.</p>
+      <div class="grid-3" id="flashGrid"></div>
+          </div>
+        </details>
+    </section>
+
+    <div class="row-asym">
+      <section>
+        <details class="panel" open>
+          <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#key"/></svg></span> Zihnimizin kısayolları</h2></summary>
+          <div class="panel-body">
+        <div class="grid-2">
+          <div class="card"><h3>Onay yanlılığı</h3><p>Önceden inandığımızı doğrulayan bilgileri arar, çelişenleri görmezden geliriz.</p></div>
+          <div class="card"><h3>Kullanılabilirlik sezgisi</h3><p>Aklımıza hemen gelen örnekleri, olasılığı değerlendirirken fazla ağırlıklandırırız.</p></div>
+          <div class="card"><h3>Kayıptan kaçınma</h3><p>Kaybetmek, aynı miktarda kazanmaktan genellikle daha güçlü hissettirir.</p></div>
+          <div class="card"><h3>Demirleme etkisi</h3><p>Karar verirken ilk gördüğümüz bilgi, sonraki düşüncelerimizi şekillendirir.</p></div>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <details class="panel" open>
+          <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#spiral"/></svg></span> Mini test: Psikoloji mitleri</h2></summary>
+          <div class="panel-body">
+        <div class="card quiz" id="miniQuizCard">
+          <div class="q" id="miniQuizQ"></div>
+          <div class="opts" id="opts"></div>
+          <div class="result" id="result"></div>
+          <div id="miniQuizNav" class="mini-nav">
+            <button id="miniQuizNext">Sonraki soru</button>
+          </div>
+        </div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <div class="group-head"><span class="group-label">Psikoloji Rehberi</span></div>
+    <section id="tarih">
+        <details class="panel" open>
+          <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#spiral"/></svg></span> Psikolojinin kısa tarihi</h2></summary>
+          <div class="panel-body">
+      <p class="sub">Bilimsel bir disiplin olarak psikolojinin önemli dönüm noktaları.</p>
+      <div class="grid-3" id="timeline"></div>
+          </div>
+        </details>
+    </section>
+
+    <section id="dallar">
+        <details class="panel" open>
+          <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#brain"/></svg></span> Psikolojinin dalları</h2></summary>
+          <div class="panel-body">
+      <p class="sub">İnsanı farklı açılardan inceleyen birçok alan.</p>
+      <div class="grid-3" id="branches"></div>
+          </div>
+        </details>
+    </section>
+
+    <div class="row-2">
+      <section id="kisilik">
+        <details class="panel" open>
+          <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#eye"/></svg></span> Büyük Beş kişilik modeli</h2></summary>
+          <div class="panel-body">
+        <p class="sub">Her özellik bir süreklilik üzerinde yer alır; kimse tamamen bir uçta değildir.</p>
+        <div class="exp" id="bigFive"></div>
+          </div>
+        </details>
+      </section>
+
+      <section id="deneyler">
+        <details class="panel" open>
+          <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#spiral"/></svg></span> Psikoloji deneyleri</h2></summary>
+          <div class="panel-body">
+        <p class="sub">Ne yapıldığını, ne bulunduğunu ve neden eleştirildiğini oku.</p>
+        <div class="exp" id="experiments"></div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <section id="rahatsizliklar">
+        <details class="panel" open>
+          <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#brain"/></svg></span> Psikolojik rahatsızlıklar</h2></summary>
+          <div class="panel-body">
+      <p class="sub">Bu bölüm yalnızca genel tanımları içerir. Tanı koymaz, tedavi bilgisi vermez. Bir belirtiyi fark edersen bir uzmana başvurmak en doğrusudur.</p>
+      <div class="disorders">
+        <details><summary>Anksiyete bozuklukları</summary><div class="exp-body"><p>Gerçek bir tehditle orantısız, aşırı ve sürekli kaygının günlük işleyişi zorlaştırdığı durumlar. Genelleşmiş anksiyete, sosyal anksiyete ve panik bozukluk bu grubun içinde yer alır.</p></div></details>
+        <details><summary>Depresyon (major depresif bozukluk)</summary><div class="exp-body"><p>Yaklaşık iki hafta ya da daha uzun süren, belirgin bir çökkünlük ya da ilgi ve zevk kaybıyla seyreden durum. Duygudurumun yanında enerji, uyku, iştah ve düşünme gibi alanları da etkiler.</p></div></details>
+        <details><summary>Panik bozukluk</summary><div class="exp-body"><p>Ani başlayan, kısa sürede doruğa ulaşan yoğun korku dalgalarının (panik ataklar) tekrarlandığı, bir sonraki atak korkusunun da yaşamı şekillendirdiği bozukluk.</p></div></details>
+        <details><summary>Obsesif-kompulsif bozukluk (OKB)</summary><div class="exp-body"><p>İstenmeyen, yineleyen düşünce ya da dürtülerin (obsesyonlar) ve bunları azaltmaya yönelik tekrarlayan davranış ya da zihinsel eylemlerin (kompulsiyonlar) zaman alıp günlük işlevi bozduğu durum.</p></div></details>
+        <details><summary>Bipolar bozukluk</summary><div class="exp-body"><p>Belirgin ruh hali değişimleriyle seyreden bozukluk. Mani ya da hipomani dönemleri ile depresif dönemler görülebilir.</p></div></details>
+        <details><summary>Şizofreni</summary><div class="exp-body"><p>Gerçeklik algısında belirgin bozulmaların görüldüğü ciddi bir zihinsel bozukluk. Halüsinasyon, sanrı ve düşünce ya da davranışta düzensizlik gibi belirtiler görülebilir. Genellikle ergenlik sonu ya da erken yetişkinlikte başlar.</p></div></details>
+        <details><summary>Travma sonrası stres bozukluğu (TSSB)</summary><div class="exp-body"><p>Ciddi bir travmatik olayın ardından, olayın yeniden yaşanması, ondan kaçınma ve aşırı uyarılmışlık hâllerinin sürdüğü durum.</p></div></details>
+        <details><summary>Dikkat eksikliği ve hiperaktivite bozukluğu (DEHB)</summary><div class="exp-body"><p>Dikkat sürdürme, dürtü kontrolü ya da aşırı hareketlilikle belirgin, genellikle çocukluk döneminde başlayan nörogelişimsel bozukluk.</p></div></details>
+        <details><summary>Yeme bozuklukları</summary><div class="exp-body"><p>Yeme davranışı ve beden algısıyla ilgili, ciddi fiziksel ve psikolojik sonuçlar doğurabilen bozukluklar. Anoreksiya nervoza, bulimia nervoza ve tıkınırcasına yeme bozukluğu bu gruptadır.</p></div></details>
+      </div>
+          </div>
+        </details>
+    </section>
+
+    <section id="sozluk">
+        <details class="panel" open>
+          <summary><h2><span class="ico-badge"><svg class="ico gold" aria-hidden="true"><use href="#key"/></svg></span> Terimler sözlüğü</h2></summary>
+          <div class="panel-body">
+      <input type="search" id="search" placeholder="Bir terim ara, örneğin: bağlanma, öz-yeterlik, akış...">
+      <div class="glossary-meta" id="glossaryMeta"></div>
+      <div class="glossary" id="glossary"></div>
+          </div>
+        </details>
+    </section>
+  </main>
+
+  <aside class="rail-right">
+    <div class="group-head"><span class="group-label">Şu An &amp; Günlük</span></div>
+    <section id="gunun-kavrami">
+      <details class="panel" open>
+        <summary><span class="eyebrow"><svg class="ico eyebrow-ico" aria-hidden="true"><use href="#eye"/></svg> Bugünün kavramı</span></summary>
+        <div class="panel-body">
+          <blockquote id="dailyConcept" class="concept-quote"></blockquote>
+          <p class="sub sub-tight">Her gün terimler sözlüğünden seçilen yeni bir pencere.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="nefes">
+      <details class="panel" open>
+        <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#lotus"/></svg></span> Nefes egzersizi</h2></summary>
+        <div class="panel-body">
+      <p class="sub">Tekniği seç, daire büyürken nefes al ve küçülürken ver.</p>
+      <div class="card breath">
+        <div class="breath-modes" id="breathModes" role="group" aria-label="Nefes tekniği"></div>
+        <div class="circle-wrap"><div class="circle" id="circle"></div></div>
+        <div class="breath-label" id="breathLabel">Başlamak için butona bas</div>
+        <div class="breath-count" id="breathCount"></div>
+        <button id="breathBtn" class="breath-btn">Başlat</button>
+      </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="aliskanlik">
+      <details class="panel" open>
+        <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#lotus"/></svg></span> Mini alışkanlık</h2></summary>
+        <div class="panel-body">
+      <p class="sub">Bugün kendin için yapabildiğin küçük şeyleri işaretle.</p>
+      <div class="card">
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="habitProgress"></div></div>
+        <div class="habits" id="habitList"></div>
+        <form class="habit-add" id="habitForm">
+          <input type="text" id="habitInput" maxlength="50" placeholder="Kendi mini alışkanlığını ekle...">
+          <button type="submit">Ekle</button>
+        </form>
+        <div class="test-meta habit-info" id="habitInfo"></div>
+      </div>
+        </div>
+      </details>
+    </section>
+
+    <div class="group-head"><span class="group-label">Keşfet &amp; Test Et</span></div>
+    <section>
+      <details class="panel" open>
+        <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#eye"/></svg></span> Bunu biliyor muydunuz?</h2></summary>
+        <div class="panel-body">
+      <div class="fact">
+        <blockquote id="factText"></blockquote>
+        <button id="nextFact">Yeni bilgi göster</button>
+      </div>
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <details class="panel" open>
+        <summary><h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="#heart"/></svg></span> Sözler</h2></summary>
+        <div class="panel-body">
+      <div class="fact">
+        <blockquote id="quoteText"></blockquote>
+        <button id="nextQuote">Başka bir söz</button>
+      </div>
+        </div>
+      </details>
+    </section>
+
+    <div class="group-head"><span class="group-label">Destek</span></div>
+    <section id="destek">
+      <details class="panel" open>
+        <summary><h2><span class="ico-badge"><svg class="ico gold" aria-hidden="true"><use href="#heart"/></svg></span> Yardım almak</h2></summary>
+        <div class="panel-body">
+      <div class="card support-card">
+        <p>Kendini çok zor hissediyorsan, bu duyguları tek başına taşımak zorunda değilsin. Güvendiğin bir yakınınla konuşabilir, bir psikolog ya da psikiyatristen destek alabilirsin.</p>
+        <p class="support-note">Hayati bir tehlike hissediyorsan ya da kendine zarar verme düşüncesi varsa, hemen <strong>112</strong>'yi ara ya da en yakın acil servise git.</p>
+        <span class="support-badge">Acil Durum: 112</span>
+      </div>
+        </div>
+      </details>
+    </section>
+  </aside>
+
+  <footer>Psikoloji merakı herkes için. Bu sayfa bilgilendirme amaçlıdır, tanı veya tedavi yerine geçmez. Duygusal sıkıntın uzun sürüyorsa bir uzmana danışmanı öneririz.</footer>
+</div>
+<button class="back-top" id="backTop" aria-label="Yukarı çık" title="Yukarı çık">↑</button>
+
+<script>
+/* ---------- Tema ---------- */
+const THEME_KEY = "duygu-pusulasi-tema";
+const themeBtn = document.getElementById("themeBtn");
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  themeBtn.textContent = theme === "dark" ? "☀️ Açık mod" : "🌙 Karanlık mod";
+}
+const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } })();
+const initialTheme = savedTheme || "light";
+applyTheme(initialTheme);
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+});
+
+/* ---------- Dönen yazılar ---------- */
+const rotatorTexts = [
+  "Zihnini anlamak, kendine açılan bir kapıdır.",
+  "Her duygu bir mesajdır; önce onu fark et.",
+  "Küçük bir nefes bile düşünceleri yumuşatabilir.",
+  "Merak, öğrenmenin ve iyileşmenin başlangıcıdır.",
+  "Kendine karşı nazik olmak, güçlü olmanın bir yoludur."
+];
+let rti = 0;
+const rotatorEl = document.getElementById("rotator");
+rotatorEl.textContent = rotatorTexts[0];
+setInterval(() => {
+  rotatorEl.classList.add("fade");
+  setTimeout(() => {
+    rti = (rti + 1) % rotatorTexts.length;
+    rotatorEl.textContent = rotatorTexts[rti];
+    rotatorEl.classList.remove("fade");
+  }, 600);
+}, 5000);
+
+/* ---------- Ruh halleri ---------- */
+const moods = {
+  "Sakin": {
+    concept: "Farkındalık (mindfulness): Şu ana dikkat etmek, düşünceleri yargılamadan izlemeyi öğretir.",
+    tips: ["Dört saniye nefes al, altı saniye yavaşça ver. Beş dakika tekrarla.", "Bugün yaptığın bir günlük işi dikkatle, telefonsuz yap."],
+    quote: { text: "Her şeyi kontrol edemeyiz; ama tepkimizi seçebiliriz.", by: "Viktor Frankl'ın düşüncesinden esinlenilmiştir" }
+  },
+  "Stresli": {
+    concept: "Yerkes-Dodson yasası: Orta düzeydeki uyarılma performansı artırır, aşırısı ise düşürür.",
+    tips: ["5-4-3-2-1 tekniği: 5 şey gör, 4 şeyi dokun, 3 ses duy, 2 kokuyu fark et, 1 tat seç.", "Kafanı meşgul eden her şeyi bir kağıda yaz, sonra en küçük ilk adımı işaretle."],
+    quote: { text: "İnsanları rahatsız eden şeyler, olaylar değil; olaylara dair görüşleridir.", by: "Epiktetos" }
+  },
+  "Üzgün": {
+    concept: "Duygu etiketleme: Duygunun adını koymak, duygusal yoğunluğu azaltmaya yardımcı olabilir.",
+    tips: ["Ne hissettiğini bir kelimeyle adlandır: 'kırgınım', 'yorgunum' gibi.", "Bir arkadaşına söyleyeceğin gibi, kendine nazik bir cümle yaz."],
+    quote: { text: "Kendimi olduğum gibi kabul ettiğimde, değişebilirim.", by: "Carl Rogers (serbest çeviri)" }
+  },
+  "Motivasyon arıyorum": {
+    concept: "Öz-yeterlik (Bandura): Küçük başarılar, bir işi yapabileceğimize dair inancı güçlendirir.",
+    tips: ["Bugün yapabileceğin en küçük adımı seç ve sadece iki dakika başla.", "Büyük hedefi, bu hafta tamamlayabileceğin üç parçaya böl."],
+    quote: { text: "Neden yaşadığını bilen, neredeyse her 'nasıl'a katlanabilir.", by: "Nietzsche (Frankl'ın sıkça alıntıladığı)" }
+  },
+  "Yorgun": {
+    concept: "Dinlenme ve bilişsel performans: Kısa molalar ve uyku, dikkat ve karar verme becerisini etkiler.",
+    tips: ["Yirmi dakikalık bir kestirme ya da ekrandan uzak bir mola dene.", "Yatmadan önce ekranı bir saat önce kapatmayı deneyebilirsin."],
+    quote: { text: "Dinlenmek de üretkenliğin bir parçasıdır.", by: "" }
+  },
+  "Kafam karışık": {
+    concept: "Bilinçdışı (Jung): Bilinçli olmayan düşünce ve duyguları fark etmek, kararları daha net görmemizi sağlar.",
+    tips: ["Serbest yazı yap: Beş dakika boyunca aklından geçeni filtrelemeden yaz.", "Karar vermen gereken konuyu artılar ve eksiler olarak iki sütuna ayır."],
+    quote: { text: "Bilinçdışını bilince çıkarana kadar, o hayatını yönetir ve buna kader dersin.", by: "Carl Jung (serbest çeviri)" }
+  }
+};
+const moodColors = {
+  "Sakin": { bg: "#e3f4ef", ink: "#2f7d6d" },
+  "Stresli": { bg: "#fbe4df", ink: "#b5533f" },
+  "Üzgün": { bg: "#e4ebf7", ink: "#3f5f94" },
+  "Motivasyon arıyorum": { bg: "#fff3c9", ink: "#9a7412" },
+  "Yorgun": { bg: "#ece6f5", ink: "#66508f" },
+  "Kafam karışık": { bg: "#f6e3f0", ink: "#8e3f77" }
+};
+const moodsEl = document.getElementById("moods");
+const moodOut = document.getElementById("moodOut");
+Object.keys(moods).forEach(name => {
+  const b = document.createElement("button");
+  b.textContent = name;
+  b.addEventListener("click", () => {
+    [...moodsEl.children].forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    const m = moods[name];
+    moodOut.classList.add("has-mood");
+    moodOut.style.setProperty('--mood-bg', moodColors[name].bg);
+    moodOut.style.setProperty('--mood-ink', moodColors[name].ink);
+    moodOut.innerHTML = `
+      <h3>${name}</h3>
+      <p>${m.concept}</p>
+      <ul>${m.tips.map(t => `<li>${t}</li>`).join("")}</ul>
+      <div class="quote">“${m.quote.text}”<small>${m.quote.by}</small></div>`;
+  });
+  moodsEl.appendChild(b);
+});
+
+/* ---------- Nefes ---------- */
+const breathPatterns = [
+  { id: "4-6", label: "4-6 Sakinleşme", phases: [{ text: "Nefes al...", sec: 4, cls: "in" }, { text: "Yavaşça ver...", sec: 6, cls: "" }] },
+  { id: "box", label: "4-4-4-4 Kutu", phases: [{ text: "Nefes al...", sec: 4, cls: "in" }, { text: "Tut...", sec: 4, cls: "hold" }, { text: "Nefes ver...", sec: 4, cls: "" }, { text: "Bekle...", sec: 4, cls: "" }] },
+  { id: "478", label: "4-7-8 Rahatlama", phases: [{ text: "Nefes al...", sec: 4, cls: "in" }, { text: "Tut...", sec: 7, cls: "hold" }, { text: "Uzunca ver...", sec: 8, cls: "" }] }
+];
+let activePattern = breathPatterns[0];
+const breathModesEl = document.getElementById("breathModes");
+const circle = document.getElementById("circle");
+const breathLabel = document.getElementById("breathLabel");
+const breathCount = document.getElementById("breathCount");
+const breathBtn = document.getElementById("breathBtn");
+let breathInterval = null;
+let breathing = false;
+let cycles = 0;
+
+function stopBreathing(msg) {
+  breathing = false;
+  clearInterval(breathInterval);
+  breathInterval = null;
+  circle.className = "circle";
+  circle.style.transitionDuration = "0.6s";
+  circle.textContent = "";
+  breathLabel.textContent = msg || "Durduruldu. Hazır olunca tekrar başlat.";
+  breathBtn.textContent = "Başlat";
+}
+
+breathPatterns.forEach(p => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = p.label;
+  if (p.id === activePattern.id) b.classList.add("active");
+  b.addEventListener("click", () => {
+    activePattern = p;
+    [...breathModesEl.children].forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    if (breathing) {
+      stopBreathing("Teknik değişti. Başlat'a bas.");
+    }
+  });
+  breathModesEl.appendChild(b);
+});
+
+function startBreathing() {
+  breathing = true;
+  cycles = 0;
+  breathBtn.textContent = "Durdur";
+  breathCount.textContent = "Tamamlanan tur: 0";
+  let phaseIdx = 0;
+  let rem = activePattern.phases[0].sec;
+
+  function applyPhase() {
+    const ph = activePattern.phases[phaseIdx];
+    breathLabel.textContent = ph.text;
+    circle.style.transitionDuration = ph.sec + "s";
+    circle.className = "circle" + (ph.cls ? " " + ph.cls : "");
+    rem = ph.sec;
+    circle.textContent = rem;
+  }
+
+  applyPhase();
+  breathInterval = setInterval(() => {
+    rem--;
+    if (rem <= 0) {
+      phaseIdx++;
+      if (phaseIdx >= activePattern.phases.length) {
+        phaseIdx = 0;
+        cycles++;
+        breathCount.textContent = `Tamamlanan tur: ${cycles}`;
+      }
+      applyPhase();
+    } else {
+      circle.textContent = rem;
+    }
+  }, 1000);
+}
+
+breathBtn.addEventListener("click", () => {
+  if (breathing) stopBreathing();
+  else startBreathing();
+});
+
+/* ---------- Sözlük ---------- */
+const glossaryData = [
+  { term: "Bilişsel çarpıtma", def: "Düşüncelerimizde sistematik hatalara yol açan kısayollar. Örneğin her şeyi 'ya hep ya hiç' diye görmek." },
+  { term: "Bağlanma stili", def: "Çocukluk ilişkilerinden şekillenen, yakın ilişkilerde yakınlık ve güven ile ilgili örüntüler. Bowlby ve Ainsworth'ün çalışmalarıyla bilinir." },
+  { term: "Öz-yeterlik", def: "Belirli bir işi başarabileceğimize dair inancımız. Albert Bandura'nın kavramıdır." },
+  { term: "Bilişsel uyumsuzluk", def: "İki çelişen inancı ya da davranışı aynı anda taşıyınca yaşanan rahatsızlık. İnsanlar genelde tutarlılığı sağlamak için düşüncelerini değiştirir." },
+  { term: "Pekiştirme", def: "Bir davranışın sonucunda gelen ödül ya da kazanımın, o davranışın tekrar etme olasılığını artırması. Skinner'ın çalışmalarında merkezi bir kavram." },
+  { term: "Plasebo etkisi", def: "Etkisiz bir müdahaleden, beklentiye bağlı olarak gerçek bir iyileşme hissi ya da ölçülebilir değişim görülmesi." },
+  { term: "Maruziyet etkisi", def: "Bir uyarana tekrar tekrar maruz kaldıkça ondan daha çok hoşlanma eğilimi." },
+  { term: "Sosyal kaytarma", def: "Grup çalışmasında bireysel çabanın, grup büyüdükçe azalması. Sorumluluğun dağılmasıyla ilgilidir." },
+  { term: "Bilinçdışı", def: "Farkında olmadığımız ama davranışlarımızı etkileyen zihinsel süreçler. Freud ve Jung'un kuramlarında önemli yer tutar." },
+  { term: "Empati", def: "Başka birinin duygusunu ve bakış açısını anlayabilme ve bunu hissedebilme becerisi." },
+  { term: "Zeigarnik etkisi", def: "Tamamlanmamış görevlerin, tamamlananlara göre zihinde daha canlı kalması." },
+  { term: "Yerkes-Dodson yasası", def: "Uyarılma düzeyi arttıkça performansın belli bir noktaya kadar yükselip, aşırı uyarılmayla düşmesi." },
+  { term: "Akış (Flow)", def: "Mihaly Csikszentmihalyi tarafından tanımlanan, kişinin yaptığı işe tamamen odaklanıp zaman kavramını unuttuğu verimli zihin durumu." },
+  { term: "Öz-şefkat", def: "Zorluk veya hata anlarında kendini sertçe eleştirmek yerine, bir arkadaşına göstereceğin anlayış ve nezaketi kendine gösterebilme." },
+  { term: "Bilişsel esneklik", def: "Değişen durumlara göre düşünce biçimini ve stratejiyi güncelleyebilme, farklı açılardan bakabilme becerisi." },
+  { term: "Öğrenilmiş çaresizlik", def: "Tekrarlanan kontrolsüz durumların ardından kişinin, elinde imkan varken bile durumu değiştiremeyeceğine inanması." },
+  { term: "Duygusal tükenmişlik", def: "Uzun süreli stresin ardından ortaya çıkan derin zihinsel ve duygusal yorgunluk, isteksizlik ve kopukluk hâli." },
+  { term: "Sınır koyma", def: "Kendi fiziksel, duygusal ve zihinsel sağlığını korumak için başkalarının taleplerine nazikçe ama net bir şekilde 'hayır' diyebilme." }
+];
+const searchEl = document.getElementById("search");
+const glossaryEl = document.getElementById("glossary");
+const glossaryMetaEl = document.getElementById("glossaryMeta");
+function renderGlossary(filter) {
+  const f = filter.trim().toLocaleLowerCase("tr");
+  const items = glossaryData.filter(g => !f || g.term.toLocaleLowerCase("tr").includes(f) || g.def.toLocaleLowerCase("tr").includes(f));
+  glossaryMetaEl.textContent = f ? `${items.length} terim bulundu (toplam ${glossaryData.length})` : `Toplam ${glossaryData.length} terim`;
+  glossaryEl.innerHTML = items.length
+    ? items.map(g => `<div class="card"><h3>${g.term}</h3><p>${g.def}</p></div>`).join("")
+    : `<p class="empty">Aramana uyan bir terim bulunamadı.</p>`;
+}
+searchEl.addEventListener("input", e => renderGlossary(e.target.value));
+renderGlossary("");
+
+/* ---------- Günün kavramı ---------- */
+(function () {
+  const start = new Date(new Date().getFullYear(), 0, 0);
+  const day = Math.floor((new Date() - start) / 86400000);
+  const g = glossaryData[day % glossaryData.length];
+  document.getElementById("dailyConcept").textContent = `${g.term}: ${g.def}`;
+})();
+
+/* ---------- Tarih ---------- */
+const timeline = [
+  { year: "1879", title: "İlk laboratuvar", text: "Wilhelm Wundt, Leipzig'de psikolojiyi deneysel bir disiplin olarak ele alan ilk laboratuvarı kurdu." },
+  { year: "1900", title: "Bilinçdışına yolculuk", text: "Sigmund Freud'un Rüyaların Yorumu kitabı, bilinçdışı kavramını psikolojinin merkezine taşıdı." },
+  { year: "1913", title: "Davranışçılık", text: "John B. Watson, gözlenebilir davranışa odaklanan davranışçılık yaklaşımını ilan etti." },
+  { year: "1938", title: "Edimsel koşullanma", text: "B. F. Skinner, pekiştirmenin davranış üzerindeki etkisini anlatan çalışmasını yayımladı." },
+  { year: "1960'lar", title: "Bilişsel devrim", text: "Zihinsel süreçler yeniden araştırma konusu oldu. Aaron Beck bilişsel terapinin temellerini attı." },
+  { year: "1998", title: "Pozitif psikoloji", text: "Martin Seligman, insanın güçlü yanlarını ve iyi oluşu incelemeyi öneren pozitif psikoloji yaklaşımını öne çıkardı." }
+];
+document.getElementById("timeline").innerHTML = timeline.map(t =>
+  `<div class="card"><h3>${t.year} · ${t.title}</h3><p>${t.text}</p></div>`).join("");
+
+/* ---------- Dallar ---------- */
+const branches = [
+  { t: "Klinik psikoloji", d: "Ruhsal sağlık sorunlarının değerlendirilmesi ve tedavisiyle ilgilenir." },
+  { t: "Gelişim psikolojisi", d: "Doğumdan yaşlılığa kadar bireyin bilişsel, duygusal ve sosyal gelişimini inceler." },
+  { t: "Sosyal psikoloji", d: "İnsanların birbirini nasıl etkilediğini, tutum ve grup davranışlarını araştırır." },
+  { t: "Bilişsel psikoloji", d: "Algı, dikkat, bellek, dil ve düşünme gibi zihinsel süreçleri inceler." },
+  { t: "Nöropsikoloji", d: "Beyin ile davranış arasındaki ilişkiyi, beyin hasarı ve hastalıkları üzerinden inceler." },
+  { t: "Eğitim psikolojisi", d: "Öğrenme süreçlerini, öğretim yöntemlerini ve öğrenci gelişimini araştırır." }
+];
+document.getElementById("branches").innerHTML = branches.map(b =>
+  `<div class="card"><h3>${b.t}</h3><p>${b.d}</p></div>`).join("");
+
+/* ---------- Büyük Beş ---------- */
+const bigFive = [
+  { t: "Dışadönüklük", high: "İnsanlarla birlikte olmaktan enerji alır, konuşkan ve enerjik olma eğilimindedir.", low: "Sakin ve içe dönük olma eğilimindedir, az ama derin ilişkileri tercih eder." },
+  { t: "Uyumluluk", high: "Başkalarına şefkatli, işbirlikçi ve güvenli yaklaşır.", low: "Daha rekabetçi ve eleştirel olma eğilimindedir." },
+  { t: "Sorumluluk", high: "Planlı, düzenli ve hedeflerine odaklıdır.", low: "Daha esnek ve spontane çalışma eğilimindedir." },
+  { t: "Duygusal denge", high: "Stres altında sakin kalma eğilimindedir.", low: "Kaygı ve olumsuz duygulara daha yatkın olabilir." },
+  { t: "Deneyime açıklık", high: "Yeni fikirlere, sanata ve merak uyandıran deneyimlere açıktır.", low: "Alışık olduğu rutinleri ve bilinen yolları tercih eder." }
+];
+document.getElementById("bigFive").innerHTML = bigFive.map(b =>
+  `<details><summary>${b.t}</summary><div class="exp-body"><p><strong>Yüksek olduğunda:</strong> ${b.high}</p><p><strong>Düşük olduğunda:</strong> ${b.low}</p></div></details>`).join("");
+
+/* ---------- Kısa testler ---------- */
+const tests = [
+  {
+    title: "Sosyal enerji testi",
+    meta: "10 soru · Sosyal ortamlarda nasıl bir enerjin olduğunu merak edenler için",
+    questions: [
+      { q: "Kalabalık bir partide kendini nasıl hissedersin?", o: [["Canlanırım, yeni insanlarla tanışmak hoşuma gider", 2], ["Bir süre sonra yorulur, dinlenmek isterim", 1], ["Genelde köşemde bir arkadaşımla kalırım", 0]] },
+      { q: "Boş bir hafta sonunda ne yapmayı tercih edersin?", o: [["Arkadaşlarla plan yaparım", 2], ["Yakın bir kişiyle sakin bir şey yaparım", 1], ["Tek başıma kalmak ve dinlenmek isterim", 0]] },
+      { q: "Yeni bir grupta ilk adımı kim atar?", o: [["Genelde ben", 2], ["Ortama göre değişir", 1], ["Genelde başkası", 0]] },
+      { q: "Yalnız kaldığında zihnin nasıl çalışır?", o: [["Sıkılırım, birileriyle olmak isterim", 0], ["İdare ederim", 1], ["Düşünmek ve dinlenmek için iyi bir fırsat olur", 2]] },
+      { q: "Bir konuşmada sessiz kalan biri olarak mı tanınırsın?", o: [["Hayır, genelde konuşan biriyim", 2], ["Bazen", 1], ["Evet, çoğunlukla dinlemeyi tercih ederim", 0]] },
+      { q: "Telefonla arkadaşınla uzun konuşmak nasıl gelir?", o: [["Keyifli, saatlerce sürebilir", 2], ["Kısa tutmak isterim ama idare ederim", 1], ["Yüz yüze görüşmeyi çok daha çok tercih ederim", 0]] },
+      { q: "Yeni bir ortamda kendini ne kadar rahat hissedersin?", o: [["Çabuk alışırım", 2], ["Zamanla rahatlarım", 1], ["Uzun süre gergin kalırım", 0]] },
+      { q: "Bir arkadaşın sana sürpriz bir plan önerse nasıl tepki verirsin?", o: [["Hemen kabul ederim", 2], ["Önce düşün, sonra karar veririm", 1], ["Genelde çekinirim", 0]] },
+      { q: "Gün sonunda enerjin nasıl olur?", o: [["Sosyal bir aktiviteyle daha canlı olurum", 2], ["Dengeli kalırım", 1], ["Kendimi tamamen kapatmak isterim", 0]] },
+      { q: "Bir grup tartışmasında genelde nasıl bir rol üstlenirsin?", o: [["Fikirleri yüksek sesle savunan biri olurum", 2], ["Gerektiğinde konuşurum", 1], ["Çoğunlukla dinleyici kalırım", 0]] }
+    ],
+    results: [
+      { min: 0, max: 6, title: "Sakin ve içe dönük enerji", text: "Derin ve sakin ilişkilerden beslenirsin. Kalabalıklar yerine birkaç yakın bağa değer verirsin." },
+      { min: 7, max: 13, title: "Dengeli enerji", text: "Hem sosyal ortamlarda hem yalnız zamanda rahat edebilirsin. Bu esneklik güçlü bir özellik." },
+      { min: 14, max: 20, title: "Dışa dönük enerji", text: "İnsanlarla birlikte olmak seni canlandırır. Dinlenme zamanlarını da unutma." }
+    ]
+  },
+  {
+    title: "Karar verme stilin",
+    meta: "10 soru · Kararlarını nasıl aldığını keşfet",
+    questions: [
+      { q: "Önemli bir karar vermeden önce ne yaparsın?", o: [["Tüm seçenekleri listeleyip inceleyerim", 0], ["Birkaç seçeneğe bakar, içime sinene giderim", 1], ["Hemen hissettiğim yöne ilerlerim", 2]] },
+      { q: "Bir seçenek 'yeterince iyi' göründüğünde ne yaparsın?", o: [["Daha iyisini bulana kadar aramaya devam ederim", 0], ["Biraz daha bakarım, sonra karar veririm", 1], ["Hemen seçerim", 2]] },
+      { q: "Seçtiğin şeyden sonra pişmanlık duyduğunda?", o: [["Uzun süre düşünürüm", 0], ["Dersini çıkarır, ilerlerim", 1], ["Genelde unuturum", 2]] },
+      { q: "Bir planın değişmesi karşısında nasılsın?", o: [["Rahatsız olurum, planı yeniden kurmak isterim", 0], ["Uyum sağlarım", 1], ["Esneklik bana iyi gelir", 2]] },
+      { q: "Bir arkadaşının tavsiyesi ile kendi düşüncen çelişirse?", o: [["Araştırıp kendi kararımı veririm", 0], ["Her ikisini de tartarım", 1], ["Genelde içgüdüme güvenirim", 2]] },
+      { q: "Alışverişte nasıl karar verirsin?", o: [["Karşılaştırma yaparım", 0], ["Birkaç seçenekten birini beğenirim", 1], ["İlk beğendiğimi alırım", 2]] },
+      { q: "Bir kararın riskli olduğunu düşünürsen?", o: [["Tüm senaryoları yazarım", 0], ["Kısa bir değerlendirme yaparım", 1], ["Cesaretle ilerlerim", 2]] },
+      { q: "Zaman baskısı altında karar vermek zorunda kalursan?", o: [["Panikleyip ertelerim", 0], ["Hızlı ama dikkatli davranırım", 1], ["Hemen karar veririm", 2]] },
+      { q: "Bir kararı tamamen geri almak istediğinde?", o: [["Uzun süre pişmanlık yaşarım", 0], ["Gerekirse düzeltirim", 1], ["Hızlıca yeni bir yön bulurum", 2]] },
+      { q: "Kararlarını kimlerle paylaşırsın?", o: [["Birçok kişinin fikrini alırım", 0], ["Birkaç yakın insanla", 1], ["Genelde kendi kararımla ilerlerim", 2]] }
+    ],
+    results: [
+      { min: 0, max: 6, title: "Planlı karar verici", text: "Bilgi toplamayı ve ayrıntıları tartmayı seversin. Yine de bazen mükemmeli aramak seni yavaşlatabilir." },
+      { min: 7, max: 13, title: "Dengeli karar verici", text: "Analiz ile sezgiyi birlikte kullanırsın. Çoğu zaman yeterince iyi bir seçeneği zamanında seçebilirsin." },
+      { min: 14, max: 20, title: "Sezgisel karar verici", text: "Hızlı ve içgüdüsel kararlar alırsın. Önemli kararlarda birkaç dakika ekstra düşünmek de iyi gelebilir." }
+    ]
+  }
+];
+const testsEl = document.getElementById("tests");
+
+/* ---------- Testler: bağımsız, tekrarlanabilir ---------- */
+function renderTestCard(t) {
+  const card = document.createElement('div');
+  card.className = 'card quiz';
+  card.innerHTML = `<h3>${t.title}</h3><p class='test-meta'>${t.meta}</p><div class='qbody'></div><div class='result test-result'></div>`;
+  testsEl.appendChild(card);
+  const body = card.querySelector('.qbody');
+  const resultBox = card.querySelector('.result');
+  let total = 0;
+  let qi = 0;
+  function showQ() {
+    resultBox.innerHTML = '';
+    const qq = t.questions[qi];
+    body.innerHTML = `<div class='q'>${qi + 1} / ${t.questions.length} · ${qq.q}</div><div class='opts'></div>`;
+    const optsDiv = body.querySelector('.opts');
+    qq.o.forEach(([label, score]) => {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        total += score;
+        qi++;
+        if (qi < t.questions.length) {
+          showQ();
+        } else {
+          body.innerHTML = '';
+          const r = t.results.find(x => total >= x.min && total <= x.max) || t.results[0];
+          resultBox.innerHTML = `<h3>${r.title}</h3><p>${r.text}</p><button class='btn-ghost' style='margin-top:12px;'>Testi tekrarla</button>`;
+          resultBox.querySelector('button').addEventListener('click', () => {
+            total = 0;
+            qi = 0;
+            showQ();
+          });
+        }
+      });
+      optsDiv.appendChild(b);
+    });
+  }
+  showQ();
+}
+tests.forEach(renderTestCard);
+
+/* ---------- Sana özel tavsiyeler ---------- */
+const advQuestions = [
+  { q: 'Son zamanlarda uykun nasıl?', o: [
+    ['İyi ve düzenli', 'Uyku düzenini koru; hafta sonu da saatleri çok değiştirme.'],
+    ['Dalgalı', 'Yatmadan bir saat önce ekranı kapatmayı ve her gün aynı saatte uyanmayı dene.'],
+    ['Zorlanıyorum', 'Uyku sorunu uzun sürüyorsa bir sağlık uzmanına danışmak iyi olur.']
+  ] },
+  { q: 'Günlük hayatında stresi nasıl yaşıyorsun?', o: [
+    ['Genelde yönetebiliyorum', 'Bu dengeyi sürdürmek için küçük, düzenli molalar iyi gelebilir.'],
+    ['Bazen yoruyor', 'Gün içinde beş dakikalık bir nefes molası ya da kısa bir yürüyüş dene.'],
+    ['Sık sık bunalıyorum', 'Yaşadıklarını güvendiğin biriyle paylaşmak ya da bir uzmanla konuşmak çok yardımcı olabilir.']
+  ] },
+  { q: 'Kendini nasıl bir ortamda daha iyi hissediyorsun?', o: [
+    ['Kalabalık ve sosyal', 'Haftada bir sosyal plan yapmak enerjini destekleyebilir.'],
+    ['Sakin ve yalnız', 'Kendine kısa ama düzenli yalnız zaman ayırmak iyi gelebilir.'],
+    ['Karmaşık', 'Sosyal ve yalnız zamanı birbirinin yerine değil, sırayla planlamayı dene.']
+  ] }
+];
+const advBox = document.getElementById('advBox');
+let advAnswers = [];
+function renderAdvice() {
+  const step = advAnswers.length;
+  if (step < advQuestions.length) {
+    const qq = advQuestions[step];
+    advBox.innerHTML = `<div class='q'>${step + 1} / ${advQuestions.length} · ${qq.q}</div><div class='opts'></div>`;
+    const optsDiv = advBox.querySelector('.opts');
+    qq.o.forEach(([label, tip]) => {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        advAnswers.push(tip);
+        renderAdvice();
+      });
+      optsDiv.appendChild(b);
+    });
+  } else {
+    advBox.innerHTML = `<h3>Sana özel öneriler</h3><ul>${advAnswers.map(t => `<li>${t}</li>`).join('')}</ul><p class='test-meta'>Kendini çok kötü hissediyorsan ya da bu duygular uzun sürüyorsa bir uzmana başvur. Acil bir durumda 112'yi ara.</p><button id='advReset'>Yeniden başla</button>`;
+    document.getElementById('advReset').addEventListener('click', () => { advAnswers = []; renderAdvice(); });
+  }
+}
+renderAdvice();
+
+/* ---------- Deneyler ---------- */
+const experiments = [
+  { title: "Stanford hapishane deneyi (1971)", what: "Philip Zimbardo liderliğinde, rastgele seçilen üniversite öğrencileri gardiyan ve mahkum rollerine ayrıldı. Deneyin iki hafta sürmesi planlanmıştı.", found: "Gardiyanların birçoğu sert ve aşağılayıcı davranmaya başladı. Deney, yaklaşık altı günde durduruldu.", critique: "Gardiyanlara nasıl davranmaları gerektiği söylenmişti ve katılımcılar ne beklendiğini sezmiş olabilir. Daha sonraki incelemeler davranışların büyük ölçüde yönergelerden etkilendiğini savundu. Etik açıdan da ciddi eleştiriler aldı." },
+  { title: "Marshmallow testi (1960'lar ve 70'ler)", what: "Walter Mischel ve ekibi, çocuklara bir marshmallow verip on-beş dakika beklerlerse ikincisini alabileceklerini söyledi.", found: "Daha uzun bekleyebilen çocukların ilerleyen yıllarda okul başarısı ve sosyal yetkinlik gibi alanlarda daha iyi sonuçlar gösterdiği bildirildi.", critique: "2018'de yapılan daha geniş bir çalışma, bu bağlantının aile geçmişi hesaba katıldığında çok daha zayıf kaldığını gösterdi. Sonuç, 'öz denetim kaderdir' anlamına gelmez." },
+  { title: "Asch uyum deneyi (1951)", what: "Solomon Asch, katılımcılara bir çizgiyle aynı uzunluktaki çizgiyi bulmalarını istedi. Gruptaki diğer kişiler bilerek yanlış cevap veriyordu.", found: "Katılımcıların yaklaşık üçte ikisi en az bir kez gruba uyarak yanlış cevap verdi.", critique: "Katılımcılar çoğunlukla genç erkek öğrencilerdi. Sonraki çalışmalar uyum oranlarının kültüre ve koşullara göre değiştiğini gösterdi." },
+  { title: "Milgram itaat deneyi (1961)", what: "Stanley Milgram, katılımcılara başka bir kişiye giderek artan şiddette elektrik şoku verdiklerini düşündüren bir deney kurdu. Şok aslında verilmiyordu.", found: "Orijinal çalışmada katılımcıların yaklaşık yüzde 65'i en yüksek şok seviyesine kadar devam etti.", critique: "Etik kaygılar ve katılımcılara verilen stres nedeniyle tartışıldı. Sonraki tekrarlarda sonuçların koşullara göre çok değiştiği görüldü." },
+  { title: "Bobo bebek deneyi (1961)", what: "Albert Bandura, çocuklara yetişkinlerin bir Bobo bebek bebeğine saldırganca davrandığını izletti.", found: "Saldırgan davranışı izleyen çocuklar bu davranışları büyük oranda taklit etti. Gözlemsel öğrenmenin güçlü bir örneği olarak kabul edildi.", critique: "Çalışma laboratuvar ortamında yapıldı ve kısa vadeli davranışı ölçtü. Medyadaki şiddetin gerçek hayattaki etkisi için doğrudan sonuç vermez." },
+  { title: "Seyirci etkisi (1968)", what: "Bibb Latané ve John Darley, bir kişi nöbet geçirirken çevredeki kişi sayısının yardım olasılığını nasıl etkilediğini inceledi.", found: "Yalnız olan katılımcılar, başkalarının bulunduğu gruplara göre çok daha sık yardım etti.", critique: "Ünlü Kitty Genovese olayının sanıldığı kadar çok seyirci tarafından görüldüğü sonradan tartışıldı. Yine de sorumluluğun grup içinde dağılması güçlü bir bulgudur." }
+];
+document.getElementById("experiments").innerHTML = experiments.map(e =>
+  `<details><summary>${e.title}</summary><div class="exp-body"><p><strong>Ne yapıldı?</strong> ${e.what}</p><p><strong>Ne bulundu?</strong> ${e.found}</p><p><strong>Eleştiriler:</strong> ${e.critique}</p></div></details>`).join("");
+
+/* ---------- Bilgi ---------- */
+const facts = [
+  "Araştırmalar, insanların çoğu zaman yaptıkları seçimleri sonradan mantıklı gerekçelerle açıklamaya eğilimli olduğunu gösteriyor.",
+  "Ebbinghaus'un unutma eğrisi, yeni öğrenilen bilgilerin ilk saatlerde hızla unutulduğunu, tekrarla kalıcılığın arttığını gösterir.",
+  "Tekrarlanan olumlu deneyimler, nesnelere bile sevgi duymamızı sağlayabilir. Buna 'maruziyet etkisi' denir.",
+  "Bir işi yarım bıraktığımızda o iş zihnimizde daha canlı kalır. Buna 'Zeigarnik etkisi' denir.",
+  "Bir ekipte ilk öne sürülen fikir, grubun tartışmasını çoğu zaman ona göre şekillendirir."
+];
+let fi = 0;
+const factText = document.getElementById("factText");
+function showFact() { factText.textContent = facts[fi]; fi = (fi + 1) % facts.length; }
+document.getElementById("nextFact").addEventListener("click", showFact);
+showFact();
+
+/* ---------- Sözler ---------- */
+const quotes = [
+  "Bir insan, dışarıdaki dünyayı değiştirmeden önce kendi iç dünyasını anlamalıdır.",
+  "Sorun büyüdüğünde değil, ona baktığımız açı değiştiğinde küçülür.",
+  "Kendine karşı nazik olmak, zayıflık değil, öğrenmenin ilk adımıdır.",
+  "Merak, zihnin en güçlü kaslarından biridir."
+];
+let qi = 0;
+const quoteText = document.getElementById("quoteText");
+function showQuote() { quoteText.textContent = quotes[qi]; qi = (qi + 1) % quotes.length; }
+document.getElementById("nextQuote").addEventListener("click", showQuote);
+showQuote();
+
+/* ---------- Duygu günlüğü ---------- */
+const DIARY_KEY = 'duygu-pusulasi-gunluk';
+const diaryMoodList = ['Sakin', 'Stresli', 'Üzgün', 'Motivasyon', 'Yorgun', 'Karışık'];
+let diaryMood = null;
+const diaryMoodsEl = document.getElementById('diaryMoods');
+diaryMoodList.forEach(name => {
+  const b = document.createElement('button');
+  b.textContent = name;
+  b.addEventListener('click', () => {
+    diaryMood = name;
+    [...diaryMoodsEl.children].forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+  });
+  diaryMoodsEl.appendChild(b);
+});
+function loadDiary() {
+  try { return JSON.parse(localStorage.getItem(DIARY_KEY)) || []; } catch (e) { return []; }
+}
+function saveDiary(list) {
+  try { localStorage.setItem(DIARY_KEY, JSON.stringify(list)); return true; } catch (e) { return false; }
+}
+function renderDiary() {
+  const list = loadDiary();
+  const box = document.getElementById('diaryList');
+  if (!list.length) {
+    box.innerHTML = '<p class="test-meta">Henüz bir not yok. İlk notunu yazmak için yukarıyı kullan.</p>';
+    return;
+  }
+  box.innerHTML = list.slice(-10).reverse().map(e =>
+    `<div class="diary-entry"><small>${e.date}${e.mood ? ' · ' + e.mood : ''}</small><p>${e.text.replace(/</g, '&lt;')}</p><button data-id="${e.id}">Sil</button></div>`
+  ).join('');
+  box.querySelectorAll('button[data-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      saveDiary(loadDiary().filter(x => String(x.id) !== btn.dataset.id));
+      renderDiary();
+      renderWeek();
+    });
+  });
+}
+document.getElementById('diarySave').addEventListener('click', () => {
+  const ta = document.getElementById('diaryText');
+  const text = ta.value.trim();
+  const status = document.getElementById('diarySaved');
+  if (!text) { status.textContent = 'Önce bir şey yaz.'; return; }
+  const list = loadDiary();
+  list.push({ id: Date.now(), date: new Date().toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' }), mood: diaryMood, text });
+  if (saveDiary(list)) {
+    ta.value = '';
+    diaryMood = null;
+    [...diaryMoodsEl.children].forEach(x => x.classList.remove('active'));
+    status.textContent = 'Kaydedildi.';
+    setTimeout(() => { if (status.textContent === 'Kaydedildi.') status.textContent = ''; }, 3000);
+    renderDiary();
+    renderWeek();
+  } else {
+    status.textContent = 'Kaydedilemedi, tarayıcı depolamasını kontrol et.';
+  }
+});
+document.getElementById('diaryExport').addEventListener('click', () => {
+  const list = loadDiary();
+  const status = document.getElementById('diarySaved');
+  if (!list.length) { status.textContent = 'Dışa aktarılacak not yok.'; return; }
+  const txt = list.map(e => `[${e.date}]${e.mood ? ' (' + e.mood + ')' : ''}\n${e.text}\n`).join('\n---\n\n');
+  const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `duygu-gunlugu-${new Date().toISOString().slice(0, 10)}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+document.getElementById('diaryClear').addEventListener('click', () => {
+  const list = loadDiary();
+  if (!list.length) return;
+  if (confirm('Tüm duygu günlüğü notlarını silmek istediğine emin misin?')) {
+    saveDiary([]);
+    renderDiary();
+    renderWeek();
+  }
+});
+renderDiary();
+
+/* ---------- Mini alışkanlık takibi ---------- */
+const HABIT_KEY = 'duygu-pusulasi-aliskanlik';
+const CUSTOM_HABIT_KEY = 'duygu-pusulasi-ozel-aliskanlik';
+const defaultHabits = ['Su içtim', '10 dakika yürüdüm', 'Bir nefes molası verdim', 'Kendime nazik davrandım', 'Ekrandan uzaklaştım'];
+function getLocalDayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+const todayStr = getLocalDayKey();
+function loadCustomHabits() {
+  try { return JSON.parse(localStorage.getItem(CUSTOM_HABIT_KEY)) || []; } catch (e) { return []; }
+}
+function saveCustomHabits(list) {
+  try { localStorage.setItem(CUSTOM_HABIT_KEY, JSON.stringify(list)); } catch (e) {}
+}
+let customHabits = loadCustomHabits();
+function getAllHabits() {
+  return [...defaultHabits, ...customHabits];
+}
+function loadHabits() {
+  try {
+    const all = JSON.parse(localStorage.getItem(HABIT_KEY)) || {};
+    return all.day === todayStr ? all.done : [];
+  } catch (e) { return []; }
+}
+let doneToday = loadHabits();
+function saveHabits() {
+  try { localStorage.setItem(HABIT_KEY, JSON.stringify({ day: todayStr, done: doneToday })); } catch (e) {}
+}
+function renderHabits() {
+  const allHabits = getAllHabits();
+  const list = document.getElementById('habitList');
+  list.innerHTML = '';
+  allHabits.forEach((h, i) => {
+    const isDone = doneToday.includes(h);
+    const row = document.createElement('div');
+    row.className = 'habit' + (isDone ? ' done' : '');
+    row.setAttribute('role', 'checkbox');
+    row.setAttribute('tabindex', '0');
+    row.setAttribute('aria-checked', String(isDone));
+    const isCustom = i >= defaultHabits.length;
+    row.innerHTML = `<span class="box">${isDone ? '✓' : ''}</span><span>${h.replace(/</g, '&lt;')}</span>${isCustom ? '<button type="button" class="habit-del" aria-label="Alışkanlığı sil" title="Sil">×</button>' : ''}`;
+    const toggle = () => {
+      doneToday = doneToday.includes(h) ? doneToday.filter(x => x !== h) : [...doneToday, h];
+      saveHabits();
+      renderHabits();
+    };
+    row.addEventListener('click', e => {
+      if (e.target.closest('.habit-del')) {
+        customHabits = customHabits.filter(x => x !== h);
+        doneToday = doneToday.filter(x => x !== h);
+        saveCustomHabits(customHabits);
+        saveHabits();
+        renderHabits();
+        return;
+      }
+      toggle();
+    });
+    row.addEventListener('keydown', e => {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); }
+    });
+    list.appendChild(row);
+  });
+  const info = document.getElementById('habitInfo');
+  const progressEl = document.getElementById('habitProgress');
+  const n = allHabits.filter(h => doneToday.includes(h)).length;
+  const pct = allHabits.length ? Math.round((n / allHabits.length) * 100) : 0;
+  progressEl.style.width = pct + '%';
+  info.textContent = n === 0 ? 'Bugün için ilk adımı seç.' : (n === allHabits.length ? 'Bugün hepsini tamamladın, tebrikler!' : `Bugün ${n} / ${allHabits.length} tamamlandı (%${pct}).`);
+}
+document.getElementById('habitForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const inp = document.getElementById('habitInput');
+  const val = inp.value.trim();
+  if (!val || getAllHabits().includes(val)) return;
+  customHabits.push(val);
+  saveCustomHabits(customHabits);
+  inp.value = '';
+  renderHabits();
+});
+renderHabits();
+
+/* ---------- Haftalık ruh hali özeti ---------- */
+function renderWeek() {
+  const box = document.getElementById('weekBox');
+  const entries = loadDiary();
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    days.push({ key: d.toDateString(), label: d.toLocaleDateString('tr-TR', { weekday: 'short' }), count: 0 });
+  }
+  const moodCounts = {};
+  const sevenDaysAgo = new Date();
+  sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
+  sevenDaysAgo.setHours(0, 0, 0, 0);
+  entries.forEach(e => {
+    const d = new Date(e.id).toDateString();
+    const day = days.find(x => x.key === d);
+    if (day) {
+      day.count++;
+      if (e.mood) moodCounts[e.mood] = (moodCounts[e.mood] || 0) + 1;
+    }
+  });
+  const total = days.reduce((a, d) => a + d.count, 0);
+  if (total === 0) {
+    box.innerHTML = '<p class="test-meta">Bu hafta henüz not yok. Duygu günlüğüne yazdıkça burada görünecek.</p>';
+    return;
+  }
+  const max = Math.max(...days.map(d => d.count), 1);
+  const moodPills = Object.entries(moodCounts)
+    .sort((a, b) => b[1] - a[1])
+    .map(([m, c]) => `<span class="mood-pill">${m}: ${c}</span>`).join('');
+  box.innerHTML = `<div class="week-bars">${days.map(d =>
+    `<div class="week-col"><div class="week-bar" style="height:${Math.round((d.count / max) * 100)}%"></div><small>${d.label}<br>${d.count} not</small></div>`).join('')}</div>
+    <p class="week-legend">Bu hafta toplam ${total} not yazdın.</p>
+    ${moodPills ? `<div class="week-moods">${moodPills}</div>` : ''}`;
+}
+renderWeek();
+
+/* ---------- Bilgi kartları ---------- */
+const flashcards = [
+  { front: 'Bilişsel çarpıtma', back: 'Düşüncelerde sistematik hatalar. Örneğin bir hatanın tüm işi berbat ettiğini düşünmek.' },
+  { front: 'Öz-yeterlik', back: 'Bir işi başarabileceğimize dair inanç. Küçük başarılar bu inancı büyütür.' },
+  { front: 'Duygu düzenleme', back: 'Duyguyu bastırmadan, onunla daha sağlıklı başa çıkabilme becerisi. Nefes, mola ya da konuşma yardımcı olabilir.' },
+  { front: 'Sosyal kanıt', back: 'İnsanların, başkalarının davranışına bakarak karar verme eğilimi.' },
+  { front: 'Gelişim zihniyeti', back: 'Yeteneğin çaba ve öğrenmeyle geliştiğine inanmak. Hatalar öğrenme fırsatı olarak görülür.' },
+  { front: 'Sosyal kaytarma', back: 'Grup büyüdükçe bireyin çabasını azaltması. Sorumluluk dağılır.' }
+];
+const flashGrid = document.getElementById('flashGrid');
+flashcards.forEach(f => {
+  const card = document.createElement('div');
+  card.className = 'flash';
+  card.setAttribute('tabindex', '0');
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-pressed', 'false');
+  card.innerHTML = `<div class="flash-in"><div class="flash-face flash-front"><strong>${f.front}</strong><span>Açmak için dokun</span></div><div class="flash-face flash-back">${f.back}</div></div>`;
+  const flip = () => {
+    const open = card.classList.toggle('open');
+    card.setAttribute('aria-pressed', String(open));
+  };
+  card.addEventListener('click', flip);
+  card.addEventListener('keydown', e => {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
+  });
+  flashGrid.appendChild(card);
+});
+
+/* ---------- Mini test: Psikoloji mitleri ---------- */
+const miniQuizData = [
+  {
+    q: "Bir grup insanın bir arada çalışması verimliliği hep artırır mı?",
+    o: ["Evet, her zaman", "Hayır, her zaman değil", "Grup büyüdükçe kesinlikle artar"],
+    correct: 1,
+    ok: "Doğru! Sosyal kaytarma (social loafing) etkisi, grup büyüdükçe bireysel çabanın azalabildiğini gösterir.",
+    bad: "Yanlış. Sosyal kaytarma (social loafing) etkisi, grup büyüdükçe bireysel sorumluluk ve çabanın düşebildiğini gösterir."
+  },
+  {
+    q: "İnsanlar beyinlerinin yalnızca %10'unu mu kullanır?",
+    o: ["Evet, %90'ı atıl durur", "Hayır, beynin neredeyse tamamı aktiftir", "Sadece uyurken %10 kullanılır"],
+    correct: 1,
+    ok: "Doğru! Beyin görüntüleme çalışmaları, gün içinde beynin farklı bölgelerinin neredeyse tamamının aktif olduğunu gösterir.",
+    bad: "Yanlış. %10 miti bilimsel değildir; beynin neredeyse tüm bölgeleri farklı görevler için aktif olarak çalışır."
+  },
+  {
+    q: "Duyguları bastırmak, onların etkisini tamamen ortadan kaldırır mı?",
+    o: ["Evet, görmezden gelince geçer", "Hayır, genellikle stres olarak geri döner", "Sadece öfkeyi bastırmak işe yarar"],
+    correct: 1,
+    ok: "Doğru! Duyguları bastırmak yerine adlandırmak ve düzenlemek, zihinsel ve bedensel yükü azaltmada daha etkilidir.",
+    bad: "Yanlış. Bastırılan duygular yok olmaz; çoğu zaman bedensel gerginlik veya ani tepkiler olarak yüzeye çıkar."
+  },
+  {
+    q: "Zeka ve yetenek doğuştan tamamen sabit midir?",
+    o: ["Evet, sonradan değişmez", "Hayır, çaba ve stratejiyle gelişebilir", "Sadece çocuklukta değişir"],
+    correct: 1,
+    ok: "Doğru! Carol Dweck'in gelişim zihniyeti araştırmaları, öğrenme ve çabanın becerileri ileri taşıdığını gösterir.",
+    bad: "Yanlış. Nöroplastisite ve gelişim zihniyeti çalışmaları, öğrenme ve pratikle becerilerin gelişebildiğini gösterir."
+  },
+  {
+    q: "İyi hissetmek için her zaman olumlu düşünmeye zorlamak sağlıklı mıdır?",
+    o: ["Evet, olumsuz duyguları hemen silmeliyiz", "Hayır, zorlayıcı duygulara da alan tanımak gerekir", "Sadece sabahları olumlu düşünmek yeter"],
+    correct: 1,
+    ok: "Doğru! 'Toksik pozitiflik' yerine tüm duyguları gerçekçi biçimde kabul etmek psikolojik dayanıklılığı artırır.",
+    bad: "Yanlış. Zorlayıcı duyguları yok saymak ('toksik pozitiflik') yerine onları anlayıp kabul etmek daha sağlıklıdır."
+  }
+];
+const miniQuizQ = document.getElementById("miniQuizQ");
+const optsEl = document.getElementById("opts");
+const resultEl = document.getElementById("result");
+const miniQuizNav = document.getElementById("miniQuizNav");
+const miniQuizNext = document.getElementById("miniQuizNext");
+let mqIndex = 0;
+let mqScore = 0;
+let mqAnswered = false;
+
+function renderMiniQuiz() {
+  if (mqIndex >= miniQuizData.length) {
+    miniQuizQ.textContent = `Tamamlandı! ${miniQuizData.length} soruda ${mqScore} doğru yaptın.`;
+    optsEl.innerHTML = "";
+    resultEl.textContent = mqScore >= 4 ? "Harika! Psikoloji mitlerini çok iyi ayırt ediyorsun." : "Güzel bir keşif oldu! İstersen tekrar deneyebilirsin.";
+    miniQuizNav.style.display = "block";
+    miniQuizNext.textContent = "Tekrar çöz";
+    return;
+  }
+  const item = miniQuizData[mqIndex];
+  mqAnswered = false;
+  miniQuizQ.textContent = `${mqIndex + 1} / ${miniQuizData.length} · ${item.q}`;
+  optsEl.innerHTML = "";
+  resultEl.textContent = "";
+  miniQuizNav.style.display = "none";
+  miniQuizNext.textContent = mqIndex === miniQuizData.length - 1 ? "Sonucu gör" : "Sonraki soru";
+  item.o.forEach((text, idx) => {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.addEventListener("click", () => {
+      if (mqAnswered) return;
+      mqAnswered = true;
+      const isRight = idx === item.correct;
+      if (isRight) mqScore++;
+      b.classList.add(isRight ? "correct" : "wrong");
+      if (!isRight) optsEl.children[item.correct].classList.add("correct");
+      resultEl.textContent = isRight ? item.ok : item.bad;
+      miniQuizNav.style.display = "block";
+    });
+    optsEl.appendChild(b);
+  });
+}
+miniQuizNext.addEventListener("click", () => {
+  if (mqIndex >= miniQuizData.length) {
+    mqIndex = 0;
+    mqScore = 0;
+  } else {
+    mqIndex++;
+  }
+  renderMiniQuiz();
+});
+renderMiniQuiz();
+
+/* ---------- Yukarı çık ---------- */
+const backTopBtn = document.getElementById("backTop");
+window.addEventListener("scroll", () => {
+  backTopBtn.classList.toggle("show", window.scrollY > 450);
+}, { passive: true });
+backTopBtn.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* ---------- Mobil açılır menü & aktif bölüm takibi ---------- */
+const sidebarEl = document.querySelector(".sidebar");
+const menuBtn = document.getElementById("menuBtn");
+const tocLinks = [...document.querySelectorAll('nav.toc a[href^="#"]')];
+if (menuBtn && sidebarEl) {
+  menuBtn.addEventListener("click", () => {
+    const open = sidebarEl.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "✕ Kapat" : "☰ Bölümler";
+  });
+  tocLinks.forEach(a => {
+    a.addEventListener("click", () => {
+      if (sidebarEl.classList.contains("open")) {
+        sidebarEl.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰ Bölümler";
+      }
+    });
+  });
+}
+const observedSections = tocLinks
+  .map(a => document.querySelector(a.getAttribute('href')))
+  .filter(Boolean);
+if ('IntersectionObserver' in window && observedSections.length) {
+  const obs = new IntersectionObserver(entries => {
+    const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    if (!visible.length) return;
+    const id = '#' + visible[0].target.id;
+    tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+  }, { rootMargin: '-15% 0px -65% 0px', threshold: 0.01 });
+  observedSections.forEach(sec => obs.observe(sec));
+}
+
+/* ---------- Yumuşak bölüm görünüm animasyonu ---------- */
+const revealTargets = [...document.querySelectorAll('.main-col section, .rail-right section')];
+if ('IntersectionObserver' in window && revealTargets.length) {
+  const revObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in-view');
+        revObs.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
+  revealTargets.forEach(el => {
+    el.classList.add('reveal');
+    revObs.observe(el);
+  });
+}
+
+/* ---------- Hareketli simgeler (dekoratif, JS ile süzülür) ---------- */
+const floatSpec = [
+  // [simge, boyut, sol%, dönüş hızı, sınıf]
+  ["heart",   24, 88, -10, "gold"],
+  ["brain",   30, 12, 12, ""],
+  ["compass", 32, 84, -8, "gold"],
+  ["star",    20, 50, 20, "solid"],
+  ["eye",     24, 93, 10, ""],
+  ["key",     24,  4, -12, "gold"],
+  ["spiral",  28, 36, 8, "gold"],
+  ["lotus",   22, 60, -14, ""],
+  ["heart",   20, 30, 12, "gold"],
+  ["star",    18, 92, -18, "solid"],
+  ["brain",   22, 22, 10, ""],
+  ["eye",     20, 66, -12, "gold"]
+];
+const floatLayer = document.getElementById("floaters");
+floatLayer.innerHTML = floatSpec.map(([sym, size, l, , cls]) =>
+  `<svg class="floater ${cls}" width="${Math.round(size * 0.8)}" height="${Math.round(size * 0.8)}" viewBox="0 0 24 24"><use href="#${sym}"/></svg>`
+).join("");
+
+if (!window.matchMedia || !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const W = () => window.innerWidth;
+  const H = () => window.innerHeight;
+  const floats = [...floatLayer.querySelectorAll(".floater")].map((el, i) => {
+    const dir = Math.random() < 0.5 ? -1 : 1;
+    return {
+      el,
+      x: Math.random() * W(),
+      y: Math.random() * H(),
+      vx: dir * (22 + Math.random() * 34),
+      vy: 4 + Math.random() * 10,
+      amp: 8 + Math.random() * 22,
+      phase: Math.random() * Math.PI * 2,
+      rot: Math.random() * 360,
+      spin: floatSpec[i][3] * 3
+    };
+  });
+  let last = performance.now();
+  function floatFrame(now) {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    for (const f of floats) {
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+      f.rot += f.spin * dt;
+      if (f.x > W() + 40) f.x = -40;
+      if (f.x < -40) f.x = W() + 40;
+      if (f.y > H() + 40) f.y = -40;
+      const wob = Math.sin(now / 1000 * 0.9 + f.phase) * f.amp;
+      f.el.style.transform = `translate3d(${f.x.toFixed(1)}px, ${(f.y + wob).toFixed(1)}px, 0) rotate(${f.rot.toFixed(1)}deg)`;
+    }
+    requestAnimationFrame(floatFrame);
+  }
+  requestAnimationFrame(floatFrame);
+}
+
+/* ---------- Genel menü aç/kapat ---------- */
+const menuCollapseBtn = document.getElementById("menuCollapse");
+menuCollapseBtn.addEventListener("click", () => {
+  const sb = document.querySelector(".sidebar");
+  const collapsed = sb.classList.toggle("menu-collapsed");
+  menuCollapseBtn.setAttribute("aria-expanded", String(!collapsed));
+  menuCollapseBtn.querySelector("span").textContent = collapsed ? "+" : "−";
+});
+</script>
+</body>
+</html>
